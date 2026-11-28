@@ -9,5 +9,7 @@ package id.ac.polinema.sitemankos.model;
  * @author mukha
  */
 public interface Autentikasi {
-    
+    String getRoleName();
+    boolean isAkunAktif();
+    void bukaDashboard();
 }

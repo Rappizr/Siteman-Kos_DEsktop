@@ -8,9 +8,14 @@ package id.ac.polinema.sitemankos;
  *
  * @author mukha
  */
+import id.ac.polinema.sitemankos.view.LoginForm;
+import javax.swing.SwingUtilities;
+
 public class SitemanKosDesktop {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        SwingUtilities.invokeLater(() -> {
+            new LoginForm().setVisible(true);
+        });
     }
 }
