@@ -17,21 +17,39 @@ public class LoginForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         setTitle("SITEMAN - KOS | Login");
+       
+        aturModePeran(false);
+        btnPemilik.addActionListener(evt -> aturModePeran(true));
+        btnPenghuni.addActionListener(evt -> aturModePeran(false));
         
-        lblKamar.setVisible(false);
-        txtAkun.setVisible(false);
-        
-        cmbPeran.addActionListener(evt -> {
-            boolean isPenghuni = "Penghuni".equalsIgnoreCase(cmbPeran.getSelectedItem().toString());
-            lblKamar.setVisible(isPenghuni);
-            txtAkun.setVisible(isPenghuni);
-            if(!isPenghuni){
-                txtAkun.setText("");
+        btnClear.addActionListener(evt -> {
+            txtAkun.setText("");
+            txtPin.setText("");
+            if (txtAkun.isVisible()) {
+                txtAkun.requestFocus();
+            }else{
+                txtPin.requestFocus();
             }
         });
         
         chkLihatPin.addActionListener(evt -> {
             txtPin.setEchoChar(chkLihatPin.isSelected() ? (char) 0 : '•');
+        });
+        
+        ((javax.swing.text.AbstractDocument) txtPin.getDocument()).setDocumentFilter(new javax.swing.text.DocumentFilter() {
+            @Override
+            public void insertString(FilterBypass fb, int offset, String string, javax.swing.text.AttributeSet attr) throws javax.swing.text.BadLocationException {
+                if (string != null && string.matches("\\d*") && (fb.getDocument().getLength() + string.length()) <= 6) {
+                    super.insertString(fb, offset, string, attr);
+                }
+            }
+
+            @Override
+            public void replace(FilterBypass fb, int offset, int length, String text, javax.swing.text.AttributeSet attrs) throws javax.swing.text.BadLocationException {
+                if (text != null && text.matches("\\d*") && (fb.getDocument().getLength() - length + text.length()) <= 6) {
+                    super.replace(fb, offset, length, text, attrs);
+                }
+            }
         });
     }
 
@@ -45,7 +63,6 @@ public class LoginForm extends javax.swing.JFrame {
     private void initComponents() {
 
         lblJudul = new javax.swing.JLabel();
-        cmbPeran = new javax.swing.JComboBox<>();
         txtAkun = new javax.swing.JTextField();
         txtPin = new javax.swing.JPasswordField();
         chkLihatPin = new javax.swing.JCheckBox();
@@ -53,13 +70,14 @@ public class LoginForm extends javax.swing.JFrame {
         lblKamar = new javax.swing.JLabel();
         lblPin = new javax.swing.JLabel();
         lblCmbPeran = new javax.swing.JLabel();
+        btnPemilik = new javax.swing.JToggleButton();
+        btnPenghuni = new javax.swing.JToggleButton();
+        btnClear = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lblJudul.setText("SITEMAN - KOS");
-
-        cmbPeran.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pemilik", "Penghuni" }));
 
         txtAkun.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -80,19 +98,30 @@ public class LoginForm extends javax.swing.JFrame {
 
         lblCmbPeran.setText("Pilih Role");
 
+        btnPemilik.setText("Pemilik");
+        btnPemilik.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPemilikActionPerformed(evt);
+            }
+        });
+
+        btnPenghuni.setText("Penghuni");
+
+        btnClear.setText("Clear");
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClearActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(btnMasuk)
-                        .addGap(204, 204, 204))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(lblJudul)
-                        .addGap(163, 163, 163))))
+                .addComponent(lblJudul)
+                .addGap(163, 163, 163))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -102,16 +131,23 @@ public class LoginForm extends javax.swing.JFrame {
                         .addGap(147, 147, 147)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblCmbPeran)
-                            .addComponent(lblKamar)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(171, 171, 171)
-                        .addComponent(cmbPeran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblKamar)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(26, 26, 26)
+                                .addComponent(btnPemilik)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnPenghuni))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(171, 171, 171)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtAkun, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(txtPin, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btnMasuk)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(btnClear))
+                                    .addComponent(txtPin, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(chkLihatPin)))))
                 .addContainerGap(124, Short.MAX_VALUE))
@@ -123,8 +159,10 @@ public class LoginForm extends javax.swing.JFrame {
                 .addComponent(lblJudul)
                 .addGap(18, 18, 18)
                 .addComponent(lblCmbPeran)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmbPeran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(5, 5, 5)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnPemilik)
+                    .addComponent(btnPenghuni))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblKamar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -136,7 +174,9 @@ public class LoginForm extends javax.swing.JFrame {
                     .addComponent(txtPin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(chkLihatPin))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnMasuk)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnMasuk)
+                    .addComponent(btnClear))
                 .addContainerGap(28, Short.MAX_VALUE))
         );
 
@@ -145,7 +185,7 @@ public class LoginForm extends javax.swing.JFrame {
 
     private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
         // TODO add your handling code here:
-        String peran = cmbPeran.getSelectedItem().toString();
+        String peran = btnPemilik.isSelected() ? "Pemilik" : "Penghuni";
         String noKamar = txtAkun.getText().trim();
         String pin = new String(txtPin.getPassword()).trim();
 
@@ -171,6 +211,12 @@ public class LoginForm extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Akun Anda berstatus FREEZE. Silakan hubungi Pemilik Kos.", "Akun Dibekukan", javax.swing.JOptionPane.WARNING_MESSAGE);
             return;
         }
+        
+        if (pin.length() != 6 || !pin.matches("\\d{6}")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "PIN harus tepat 6 digit angka!", "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
+            txtPin.requestFocus();
+            return;
+        }
 
         this.dispose();
         penggunaLogin.bukaDashboard();
@@ -179,6 +225,14 @@ public class LoginForm extends javax.swing.JFrame {
     private void txtAkunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAkunActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtAkunActionPerformed
+
+    private void btnPemilikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPemilikActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnPemilikActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnClearActionPerformed
 
     /**
      * @param args the command line arguments
@@ -216,9 +270,11 @@ public class LoginForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnClear;
     private javax.swing.JButton btnMasuk;
+    private javax.swing.JToggleButton btnPemilik;
+    private javax.swing.JToggleButton btnPenghuni;
     private javax.swing.JCheckBox chkLihatPin;
-    private javax.swing.JComboBox<String> cmbPeran;
     private javax.swing.JLabel lblCmbPeran;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblKamar;
@@ -226,4 +282,19 @@ public class LoginForm extends javax.swing.JFrame {
     private javax.swing.JTextField txtAkun;
     private javax.swing.JPasswordField txtPin;
     // End of variables declaration//GEN-END:variables
+
+    
+    private void aturModePeran(boolean isPemilik) {
+        btnPemilik.setSelected(isPemilik);
+        btnPenghuni.setSelected(!isPemilik);
+        lblKamar.setVisible(!isPemilik);
+        txtAkun.setVisible(!isPemilik);
+        
+        if (isPemilik) {
+            txtAkun.setText("");
+            txtPin.requestFocus();
+        }else{
+            txtAkun.requestFocus();
+        }
+    }
 }

@@ -25,7 +25,7 @@ public class AuthDAO {
         // Akun Penghuni Biasa
         DATA_USER.add(new Penghuni(2, "Sesilla Ayu Ningrum", "081298765432", "sesilla@gmail.com", "123456", "aktif", false, "2"));
         // Akun Penghuni Freeze (untuk uji validasi akun dibekukan)
-        DATA_USER.add(new Penghuni(3, "Budi Santoso", "085711223344", "budi@gmail.com", "123456", "freeze", false, "3"));
+        DATA_USER.add(new Penghuni(3, "Ridwan", "085711223344", "Ridwan@gmail.com", "123456", "freeze", false, "3"));
     }
 
 // Overloading 1: Login berdasarkan role pilihan pengguna
