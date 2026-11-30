@@ -37,9 +37,7 @@ public class Pemilik extends User{
 
     @Override
     public void bukaDashboard() {
-        JOptionPane.showMessageDialog(null,
-                "Login Berhasil!\nSelamat Datang, " + getInfoHeader() + "\nRekening: " + namaBank + " - " + noRekening,
-                "Dashboard Pemilik", JOptionPane.INFORMATION_MESSAGE);
+       new id.ac.polinema.sitemankos.UI.pemilik.DashboardPemilik(this).setVisible(true);
     }
     
 }

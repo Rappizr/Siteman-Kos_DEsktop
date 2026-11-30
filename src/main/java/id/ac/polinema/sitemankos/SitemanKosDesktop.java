@@ -8,7 +8,7 @@ package id.ac.polinema.sitemankos;
  *
  * @author mukha
  */
-import id.ac.polinema.sitemankos.view.LoginForm;
+import id.ac.polinema.sitemankos.UI.LoginForm;
 import javax.swing.SwingUtilities;
 
 public class SitemanKosDesktop {
