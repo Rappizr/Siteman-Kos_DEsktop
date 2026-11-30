@@ -8,13 +8,14 @@ package id.ac.polinema.sitemankos.dao;
 import id.ac.polinema.sitemankos.model.Pemilik;
 import id.ac.polinema.sitemankos.model.Penghuni;
 import id.ac.polinema.sitemankos.model.User;
+import id.ac.polinema.sitemankos.repository.AuthRepository;
 import java.util.ArrayList;
 import java.util.List;
 /**
  *
  * @author mukha
  */
-public class AuthDAO {
+public class AuthDAO implements AuthRepository{
     private static final List<User> DATA_USER = new ArrayList<>();
 
     static {

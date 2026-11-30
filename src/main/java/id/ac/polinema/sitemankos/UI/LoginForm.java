@@ -185,41 +185,20 @@ public class LoginForm extends javax.swing.JFrame {
 
     private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
         // TODO add your handling code here:
-        String peran = btnPemilik.isSelected() ? "Pemilik" : "Penghuni";
-        String noKamar = txtAkun.getText().trim();
-        String pin = new String(txtPin.getPassword()).trim();
+    String peran = btnPemilik.isSelected() ? "Pemilik" : "Penghuni";
+    String noKamar = txtAkun.getText().trim();
+    String pin = new String(txtPin.getPassword()).trim();
 
-        if ("Penghuni".equalsIgnoreCase(peran) && noKamar.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Nomor Kamar wajib diisi!", "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        if (!pin.matches("\\d{6}")) {
-            javax.swing.JOptionPane.showMessageDialog(this, "PIN harus terdiri dari 6 digit angka!", "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        id.ac.polinema.sitemankos.dao.AuthDAO authDAO = new id.ac.polinema.sitemankos.dao.AuthDAO();
-        id.ac.polinema.sitemankos.model.User penggunaLogin = authDAO.login(noKamar, pin, peran);
-
-        if (penggunaLogin == null) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Data login atau PIN salah!", "Login Gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        if (!penggunaLogin.isAkunAktif()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Akun Anda berstatus FREEZE. Silakan hubungi Pemilik Kos.", "Akun Dibekukan", javax.swing.JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        
-        if (pin.length() != 6 || !pin.matches("\\d{6}")) {
-            javax.swing.JOptionPane.showMessageDialog(this, "PIN harus tepat 6 digit angka!", "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
-            txtPin.requestFocus();
-            return;
-        }
+    try {
+        id.ac.polinema.sitemankos.controller.AuthController authController =
+                new id.ac.polinema.sitemankos.controller.AuthController();
+        id.ac.polinema.sitemankos.model.User penggunaLogin = authController.login(peran, noKamar, pin);
 
         this.dispose();
         penggunaLogin.bukaDashboard();
+    } catch (IllegalArgumentException ex) {
+        javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Login Gagal", javax.swing.JOptionPane.WARNING_MESSAGE);
+    }
     }//GEN-LAST:event_btnMasukActionPerformed
 
     private void txtAkunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAkunActionPerformed
