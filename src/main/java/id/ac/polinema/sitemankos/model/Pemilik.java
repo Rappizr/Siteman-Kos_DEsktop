@@ -4,8 +4,6 @@
  */
 package id.ac.polinema.sitemankos.model;
 
-import javax.swing.JOptionPane;
-
 /**
  *
  * @author mukha
@@ -28,11 +26,6 @@ public class Pemilik extends User{
     @Override
     public String getInfoHeader() {
         return nama + " (" + getRoleName() + ")";
-    }
-
-    @Override
-    public boolean isAkunAktif() {
-        return true;
     }
 
     @Override

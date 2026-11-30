@@ -10,6 +10,5 @@ package id.ac.polinema.sitemankos.model;
  */
 public interface Autentikasi {
     String getRoleName();
-    boolean isAkunAktif();
     void bukaDashboard();
 }

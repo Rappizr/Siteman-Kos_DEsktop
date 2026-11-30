@@ -18,18 +18,17 @@ import java.util.List;
 public class AuthDAO implements AuthRepository{
     private static final List<User> DATA_USER = new ArrayList<>();
 
-    static {
+static {
         // Akun Pemilik
         DATA_USER.add(new Pemilik(1, "Joko Budi", "08883199088", "mukhammadraffi5@gmail.com", "000000", "BCA", "12345678"));
-        // Akun Penghuni (Ketua Kost)
-        DATA_USER.add(new Penghuni(1, "Mukhammad", "081234567890", "raffi@student.polinema.ac.id", "123456", "aktif", true, "1"));
-        // Akun Penghuni Biasa
-        DATA_USER.add(new Penghuni(2, "Sesilla Ayu Ningrum", "081298765432", "sesilla@gmail.com", "123456", "aktif", false, "2"));
-        // Akun Penghuni Freeze (untuk uji validasi akun dibekukan)
-        DATA_USER.add(new Penghuni(3, "Ridwan", "085711223344", "Ridwan@gmail.com", "123456", "freeze", false, "3"));
+        // Akun Penghuni
+        DATA_USER.add(new Penghuni(1, "Mukhammad", "081234567890", "raffi@student.polinema.ac.id", "123456", "1"));
+        DATA_USER.add(new Penghuni(2, "Sesilla Ayu Ningrum", "081298765432", "sesilla@gmail.com", "123456", "2"));
+        DATA_USER.add(new Penghuni(3, "Ridwan", "085711223344", "Ridwan@gmail.com", "123456", "3"));
     }
 
 // Overloading 1: Login berdasarkan role pilihan pengguna
+    @Override
     public User login(String identifier, String pin, String role) {
         for (User u : DATA_USER) {
             if ("Pemilik".equalsIgnoreCase(role) && u instanceof Pemilik) {
@@ -46,6 +45,7 @@ public class AuthDAO implements AuthRepository{
     }
 
     // Overloading 2: Login tanpa menyebutkan role
+    @Override
     public User login(String identifier, String pin) {
         User u = login(identifier, pin, "Pemilik");
         return (u != null) ? u : login(identifier, pin, "Penghuni");

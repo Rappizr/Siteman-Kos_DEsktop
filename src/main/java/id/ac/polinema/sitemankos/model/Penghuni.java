@@ -11,25 +11,20 @@ import javax.swing.JOptionPane;
  * @author mukha
  */
 public class Penghuni extends User {
-    private String statusAkun;
-    private boolean ketuaKos;
     private String noKamar;
 
-    public Penghuni(int id, String nama, String noWa, String email, String pin, String statusAkun, boolean ketuaKos, String noKamar) {
+    public Penghuni(int id, String nama, String noWa, String email, String pin, String noKamar) {
         super(id, nama, noWa, email, pin);
-        this.statusAkun = statusAkun;
-        this.ketuaKos = ketuaKos;
         this.noKamar = noKamar;
+    }
+
+    public String getNoKamar() {
+        return noKamar;
     }
 
     @Override
     public String getRoleName() {
-        return ketuaKos ? "Ketua Kost" : "Penghuni";
-    }
-
-    @Override
-    public boolean isAkunAktif() {
-        return !"freeze".equalsIgnoreCase(statusAkun);
+        return "Penghuni";
     }
 
     @Override
@@ -45,7 +40,7 @@ public class Penghuni extends User {
     }
     
     @Override
-    public boolean cocokDengan(String identifikasi){
+    public boolean cocokDengan(String identifikasi) {
         if (identifikasi == null) return false;
         String key = identifikasi.trim();
         return key.equalsIgnoreCase(noKamar) || super.cocokDengan(key);

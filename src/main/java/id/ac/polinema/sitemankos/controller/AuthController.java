@@ -27,9 +27,6 @@ public class AuthController {
         if (user == null) {
             throw new IllegalArgumentException("Data login atau PIN salah!");
         }
-        if (!user.isAkunAktif()) {
-            throw new IllegalArgumentException("Akun Anda berstatus FREEZE. Silakan hubungi Pemilik Kos.");
-        }
         return user;
     }
 }
