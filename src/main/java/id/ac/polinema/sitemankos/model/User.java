@@ -16,9 +16,6 @@ public abstract class User implements Autentikasi {
     protected String pin;
     
     public User(int id, String nama, String noWa, String email, String pin){
-        if (pin == null || !pin.matches("\\d{6}")) {
-            throw new IllegalArgumentException("PIN harus tepat 6 digit angka!");
-        }
         this.id = id;
         this.nama = nama;
         this.noWa = noWa;
