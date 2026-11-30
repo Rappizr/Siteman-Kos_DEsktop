@@ -51,6 +51,10 @@ public class LoginForm extends javax.swing.JFrame {
                 }
             }
         });
+        
+        btnPemilik.setFocusPainted(false);
+        btnPenghuni.setFocusPainted(false);
+                
     }
 
     /**
