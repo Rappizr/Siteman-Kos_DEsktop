@@ -17,6 +17,9 @@ public class LoginForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         setTitle("SITEMAN - KOS | Login");
+        setLocationRelativeTo(null);
+        txtAkun.setToolTipText("Masukkan nomor kamar penghuni (contoh: A01)");
+        txtPin.setToolTipText("Masukkan PIN 6 digit");
        
         aturModePeran(false);
         btnPemilik.addActionListener(evt -> aturModePeran(true));
@@ -79,12 +82,14 @@ public class LoginForm extends javax.swing.JFrame {
         btnPemilik = new javax.swing.JToggleButton();
         btnPenghuni = new javax.swing.JToggleButton();
         btnClear = new javax.swing.JButton();
+        lblStatus = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         lblJudul.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lblJudul.setText("SITEMAN - KOS");
 
+        txtAkun.setColumns(15);
         txtAkun.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtAkunActionPerformed(evt);
@@ -120,48 +125,64 @@ public class LoginForm extends javax.swing.JFrame {
             }
         });
 
+        lblStatus.setText("   ");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(lblJudul)
+                .addGap(167, 167, 167)
+                .addComponent(lblJudul, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                 .addGap(163, 163, 163))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(148, 148, 148)
-                        .addComponent(lblPin))
+                        .addComponent(lblPin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(202, 202, 202))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(147, 147, 147)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblCmbPeran)
-                            .addComponent(lblKamar)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblCmbPeran, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(139, 139, 139))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblKamar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(137, 137, 137))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(26, 26, 26)
-                                .addComponent(btnPemilik)
+                                .addComponent(btnPemilik, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnPenghuni))))
+                                .addComponent(btnPenghuni, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(32, 32, 32))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(171, 171, 171)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtAkun, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(txtAkun, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                                .addGap(31, 31, 31))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addGroup(layout.createSequentialGroup()
-                                        .addComponent(btnMasuk)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(btnClear))
-                                    .addComponent(txtPin, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(btnMasuk, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGap(21, 21, 21)
+                                        .addComponent(btnClear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addComponent(txtPin))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(chkLihatPin)))))
-                .addContainerGap(124, Short.MAX_VALUE))
+                                .addComponent(chkLihatPin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                .addGap(124, 124, 124))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(82, 82, 82)
+                .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(88, 88, 88))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(38, 38, 38)
+                .addGap(10, 10, 10)
+                .addComponent(lblStatus)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblJudul)
                 .addGap(18, 18, 18)
                 .addComponent(lblCmbPeran)
@@ -191,20 +212,29 @@ public class LoginForm extends javax.swing.JFrame {
 
     private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
         // TODO add your handling code here:
-    String peran = btnPemilik.isSelected() ? "Pemilik" : "Penghuni";
-    String noKamar = txtAkun.getText().trim();
-    String pin = new String(txtPin.getPassword()).trim();
+        String peran = btnPemilik.isSelected() ? "Pemilik" : "Penghuni";
+        String noKamar = txtAkun.getText().trim();
+        String pin = new String(txtPin.getPassword()).trim();
 
-    try {
-        id.ac.polinema.sitemankos.controller.AuthController authController =
-                new id.ac.polinema.sitemankos.controller.AuthController();
-        id.ac.polinema.sitemankos.model.User penggunaLogin = authController.login(peran, noKamar, pin);
+        if ((!btnPemilik.isSelected() && noKamar.isEmpty()) || pin.isEmpty()) {
+            lblStatus.setText("Peringatan: Nomor kamar dan PIN wajib diisi!");
+            return;
+        }
 
-        this.dispose();
-        penggunaLogin.bukaDashboard();
-    } catch (IllegalArgumentException ex) {
-        javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Login Gagal", javax.swing.JOptionPane.WARNING_MESSAGE);
-    }
+        try {
+            id.ac.polinema.sitemankos.controller.AuthController authController =
+                    new id.ac.polinema.sitemankos.controller.AuthController();
+            id.ac.polinema.sitemankos.model.User penggunaLogin = authController.login(peran, noKamar, pin);
+
+            String infoAkun = btnPemilik.isSelected() ? "Pemilik" : "Kamar " + noKamar;
+            lblStatus.setText("Login berhasil: " + infoAkun + " (" + pin.length() + " digit PIN)");
+
+            this.dispose();
+            penggunaLogin.bukaDashboard();
+        } catch (IllegalArgumentException ex) {
+            lblStatus.setText("Gagal: " + ex.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Login Gagal", javax.swing.JOptionPane.WARNING_MESSAGE);
+        }
     }//GEN-LAST:event_btnMasukActionPerformed
 
     private void txtAkunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAkunActionPerformed
@@ -264,6 +294,7 @@ public class LoginForm extends javax.swing.JFrame {
     private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblKamar;
     private javax.swing.JLabel lblPin;
+    private javax.swing.JLabel lblStatus;
     private javax.swing.JTextField txtAkun;
     private javax.swing.JPasswordField txtPin;
     // End of variables declaration//GEN-END:variables
