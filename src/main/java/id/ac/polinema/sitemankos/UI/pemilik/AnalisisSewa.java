@@ -19,32 +19,34 @@ public class AnalisisSewa extends javax.swing.JFrame {
         initComponents();
         initTableData();
     }
-
+    
+    private final RekapSewa rekapSewa = new RekapSewa();
     private javax.swing.table.DefaultTableModel tableModel;
     
     private void initTableData() {
         tableModel = (javax.swing.table.DefaultTableModel) riwayatSewaTable.getModel();
+        rekapSewa.tambahRiwayat(new RiwayatSewa("Budi", "6", 1200000L));
         loadRiwayatSewa();
     }
     
     private void loadRiwayatSewa() {
         tableModel.setRowCount(0);
         
-        Object[][] rows = {
-            {"Budi", "6", 1200000}
-        };
-        
-        int total = 0;
-        for (Object[] row : rows) {
+        for (RiwayatSewa item : rekapSewa.getDaftarSewa()) {
             tableModel.addRow(new Object[]{
-                row[0],
-                row[1],
-                "Rp. " + String.format("%,d", ((Number) row[2]).intValue()).replace(',', '.')
+                item.getNamaPenghuni(),
+                item.getNomorKamar(),
+                rekapSewa.formatRupiah(item.getNominal())
             });
-            total += ((Number) row[2]).intValue();
         }
-        lbltotalPemasukkan.setText("Total Pemasukkan: Rp. " + String.format("%,d", total).replace(',', '.'));
+        updateTotalPemasukkan(rekapSewa.hitungTotalPemasukkan());  
+        
     }
+    
+    private void updateTotalPemasukkan(long total) {
+        lbltotalPemasukkan.setText("Total Pemasukkan: " + rekapSewa.formatRupiah(total));
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -153,13 +155,9 @@ public class AnalisisSewa extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     
-    private String formatRupiah(long amount) {
-        return "Rp. " + String.format("%,d", amount).replace(',', '.');
-    }
+    
 
-    private void updateTotalPemasukkan(long total) {
-        lbltotalPemasukkan.setText("Total Pemasukkan: " + formatRupiah(total));
-    }
+ 
     
     private void kembaliButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_kembaliButtonActionPerformed
         new DashboardPemilik().setVisible(true);
