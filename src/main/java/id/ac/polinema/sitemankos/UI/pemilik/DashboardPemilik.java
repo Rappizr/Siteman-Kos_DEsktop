@@ -101,14 +101,14 @@ public class DashboardPemilik extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblheader.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblheader.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblheader.setText("SITEMAN - KOS");
 
         lblRole.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblRole.setText("  Pemilik");
         lblRole.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        lblMenu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblMenu.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblMenu.setText("Menu");
 
         btnDashboard.setText("Dashboard");
@@ -190,7 +190,7 @@ public class DashboardPemilik extends javax.swing.JFrame {
                     .addComponent(btnAnalisisSewa)
                     .addComponent(btnVerifikasiBayar)
                     .addComponent(btnManjamenPeraturanKos))
-                .addContainerGap(112, Short.MAX_VALUE))
+                .addContainerGap(100, Short.MAX_VALUE))
         );
 
         pack();

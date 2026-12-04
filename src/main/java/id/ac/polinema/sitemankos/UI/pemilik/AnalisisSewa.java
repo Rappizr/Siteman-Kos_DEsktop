@@ -4,6 +4,14 @@
  */
 package id.ac.polinema.sitemankos.UI.pemilik;
 
+import id.ac.polinema.sitemankos.model.RekapSewa;
+import id.ac.polinema.sitemankos.model.RiwayatSewa;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 
 /**
@@ -12,40 +20,45 @@ package id.ac.polinema.sitemankos.UI.pemilik;
  */
 public class AnalisisSewa extends javax.swing.JFrame {
 
-    /**
-     * Creates new form AnalisisSewa
-     */
+    private final RekapSewa rekapSewa = new RekapSewa();
+    private DefaultTableModel tableModel;
+    private LocalDate tanggalAktif = null;
+    
     public AnalisisSewa() {
         initComponents();
         initTableData();
     }
     
-    private final RekapSewa rekapSewa = new RekapSewa();
-    private javax.swing.table.DefaultTableModel tableModel;
     
     private void initTableData() {
-        tableModel = (javax.swing.table.DefaultTableModel) riwayatSewaTable.getModel();
-        rekapSewa.tambahRiwayat(new RiwayatSewa("Budi", "6", 1200000L));
+        tableModel = new DefaultTableModel(
+                new Object[]{"Nama Penghuni", "Kamar", "Nominal", "Tanggal"}, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        riwayatSewaTable.setModel(tableModel);
         loadRiwayatSewa();
     }
     
     private void loadRiwayatSewa() {
+        List<RiwayatSewa> dataDitampilkan = rekapSewa.filterByTanggal(tanggalAktif);
         tableModel.setRowCount(0);
-        
-        for (RiwayatSewa item : rekapSewa.getDaftarSewa()) {
+
+        for (RiwayatSewa item : dataDitampilkan) {
             tableModel.addRow(new Object[]{
                 item.getNamaPenghuni(),
                 item.getNomorKamar(),
-                rekapSewa.formatRupiah(item.getNominal())
+                rekapSewa.formatRupiah(item.getNominal()),
+                rekapSewa.formatTanggal(item.getTanggal())
             });
         }
-        updateTotalPemasukkan(rekapSewa.hitungTotalPemasukkan());  
-        
+
+        updateTotalPemasukkan(rekapSewa.hitungTotalPemasukkan(dataDitampilkan));
     }
     
-    private void updateTotalPemasukkan(long total) {
-        lbltotalPemasukkan.setText("Total Pemasukkan: " + rekapSewa.formatRupiah(total));
-    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -56,6 +69,11 @@ public class AnalisisSewa extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        popupMenu1 = new java.awt.PopupMenu();
+        popupMenu2 = new java.awt.PopupMenu();
+        popupMenu3 = new java.awt.PopupMenu();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jEditorPane1 = new javax.swing.JEditorPane();
         lblRole = new javax.swing.JLabel();
         lblHeader = new javax.swing.JLabel();
         kembaliButton = new javax.swing.JButton();
@@ -65,13 +83,21 @@ public class AnalisisSewa extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         riwayatSewaTable = new javax.swing.JTable();
 
+        popupMenu1.setLabel("popupMenu1");
+
+        popupMenu2.setLabel("popupMenu2");
+
+        popupMenu3.setLabel("popupMenu3");
+
+        jScrollPane2.setViewportView(jEditorPane1);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         lblRole.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblRole.setText("Pemilik");
         lblRole.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        lblHeader.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblHeader.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblHeader.setText("SITEMAN - KOS");
 
         kembaliButton.setText("Kembali");
@@ -81,9 +107,10 @@ public class AnalisisSewa extends javax.swing.JFrame {
             }
         });
 
-        lblMenu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblMenu.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblMenu.setText("Analisi Sewa");
 
+        lbltotalPemasukkan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lbltotalPemasukkan.setText("Total Pemasukkan:  Rp. 1.000.000");
 
         filterButton.setText("Filter Riwayat Tanggal");
@@ -104,6 +131,8 @@ public class AnalisisSewa extends javax.swing.JFrame {
                 "Nama Penghuni", "Kamar", "Nominal"
             }
         ));
+        riwayatSewaTable.setMaximumSize(new java.awt.Dimension(32767, 240));
+        riwayatSewaTable.setPreferredSize(new java.awt.Dimension(660, 240));
         jScrollPane1.setViewportView(riwayatSewaTable);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -111,25 +140,27 @@ public class AnalisisSewa extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblMenu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(137, 137, 137)
-                        .addComponent(filterButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(442, 442, 442))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(162, 162, 162)
+                        .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, 290, Short.MAX_VALUE)
+                        .addGap(200, 200, 200))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblRole, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(53, 53, 53)
-                        .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(146, 146, 146))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(kembaliButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(333, 333, 333))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lbltotalPemasukkan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(206, 206, 206))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addGap(19, 19, 19))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(kembaliButton, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lbltotalPemasukkan, javax.swing.GroupLayout.PREFERRED_SIZE, 273, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(filterButton)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -138,17 +169,18 @@ public class AnalisisSewa extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblRole)
                     .addComponent(lblHeader))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(kembaliButton)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblMenu)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblMenu)
+                        .addGap(9, 9, 9)
+                        .addComponent(lbltotalPemasukkan))
                     .addComponent(filterButton))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lbltotalPemasukkan)
-                .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(56, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -156,7 +188,9 @@ public class AnalisisSewa extends javax.swing.JFrame {
 
     
     
-
+    private void updateTotalPemasukkan(long total) {
+        lbltotalPemasukkan.setText("Total Pemasukkan: " + rekapSewa.formatRupiah(total));
+    }
  
     
     private void kembaliButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_kembaliButtonActionPerformed
@@ -165,19 +199,34 @@ public class AnalisisSewa extends javax.swing.JFrame {
     }//GEN-LAST:event_kembaliButtonActionPerformed
 
     private void filterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_filterButtonActionPerformed
-       String keyword = javax.swing.JOptionPane.showInputDialog(
-       this, 
-               "Masukkan filter tanggal: ",
-               "Filter Riwayat Tanggal",
-               javax.swing.JOptionPane.PLAIN_MESSAGE
-       );
-        if (keyword == null) {
+       String input = JOptionPane.showInputDialog(
+                this,
+                "Masukkan tanggal (DD-MM-YYYY) atau kosongkan untuk semua tanggal:",
+                "Filter Riwayat Tanggal",
+                JOptionPane.PLAIN_MESSAGE
+        );
+        if (input == null) {
             return;
         }
-        javax.swing.JOptionPane.showMessageDialog(
-                this, 
-                "Filter diterapkan: " + (keyword.trim().isEmpty() ? "Semua Tanggal" : keyword.trim())
-        );
+
+        String trimmed = input.trim();
+        if (trimmed.isEmpty()) {
+            tanggalAktif = null;
+            loadRiwayatSewa();
+            return;
+        }
+
+        try {
+            tanggalAktif = LocalDate.parse(trimmed, DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+            loadRiwayatSewa();
+        } catch (DateTimeParseException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Format tanggal harus DD-MM-YYYY (contoh: 27-10-2026).",
+                    "Format Tidak Valid",
+                    JOptionPane.WARNING_MESSAGE
+            );
+        }
     }//GEN-LAST:event_filterButtonActionPerformed
 
     /**
@@ -217,12 +266,17 @@ public class AnalisisSewa extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton filterButton;
+    private javax.swing.JEditorPane jEditorPane1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JButton kembaliButton;
     private javax.swing.JLabel lblHeader;
     private javax.swing.JLabel lblMenu;
     private javax.swing.JLabel lblRole;
     private javax.swing.JLabel lbltotalPemasukkan;
+    private java.awt.PopupMenu popupMenu1;
+    private java.awt.PopupMenu popupMenu2;
+    private java.awt.PopupMenu popupMenu3;
     private javax.swing.JTable riwayatSewaTable;
     // End of variables declaration//GEN-END:variables
 }
