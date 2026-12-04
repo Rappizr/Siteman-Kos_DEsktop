@@ -133,10 +133,25 @@ public class DashboardPemilik extends javax.swing.JFrame {
         });
 
         btnAnalisisSewa.setText("Analisis Sewa");
+        btnAnalisisSewa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAnalisisSewaActionPerformed(evt);
+            }
+        });
 
         btnVerifikasiBayar.setText("Verifikasi Bayar");
+        btnVerifikasiBayar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVerifikasiBayarActionPerformed(evt);
+            }
+        });
 
         btnManjamenPeraturanKos.setText("Manajemen Peraturan Kos");
+        btnManjamenPeraturanKos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnManjamenPeraturanKosActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -207,6 +222,24 @@ public class DashboardPemilik extends javax.swing.JFrame {
     private void btnManajemenPenghuniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManajemenPenghuniActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnManajemenPenghuniActionPerformed
+
+    private void btnManjamenPeraturanKosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManjamenPeraturanKosActionPerformed
+        // TODO add your handling code here:
+        new ManajemenPeraturanKos().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnManjamenPeraturanKosActionPerformed
+
+    private void btnAnalisisSewaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnalisisSewaActionPerformed
+        // TODO add your handling code here:
+        new AnalisisSewa().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnAnalisisSewaActionPerformed
+
+    private void btnVerifikasiBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerifikasiBayarActionPerformed
+        // TODO add your handling code here:
+        new VerifBayar().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnVerifikasiBayarActionPerformed
 
     /**
      * @param args the command line arguments

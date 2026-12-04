@@ -163,16 +163,25 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Analisis Sewa"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAnalisisSewaActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnVerifikasiBayar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Verifikasi Bayar"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVerifikasiBayarActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnManjamenPeraturanKos">
       <Properties>
         <Property name="text" type="java.lang.String" value="Manajemen Peraturan Kos"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManjamenPeraturanKosActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>
