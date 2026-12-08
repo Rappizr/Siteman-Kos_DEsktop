@@ -41,37 +41,12 @@ public class DashboardPemilik extends javax.swing.JFrame {
     }
 
     private void aturEVentTombol(){
-        // 1. Dashboard Pemilik
-        btnDashboard.addActionListener(evt ->{
+        // Dashboard ringkasan (tombol lain ditangani di *ActionPerformed)
+        btnDashboard.addActionListener(evt -> {
             String info = (pemilik != null) ? pemilik.getInfoHeader() : "Pemilik Kos";
             JOptionPane.showMessageDialog(this,
-                    "Ringkasan Kos - "+ info + "\nStatus Sistem: Aktif",
+                    "Ringkasan Kos - " + info + "\nStatus Sistem: Aktif",
                     "Dashboard Utama", JOptionPane.INFORMATION_MESSAGE);
-        });
-        
-        // 2. Manajemen Kamar 
-        btnManajemenKamar.addActionListener(evt -> {
-            JOptionPane.showMessageDialog(this, "Membuka Modul Manajemen Kamar");
-        });
-
-        // 3. Manajemen Penghuni 
-        btnManajemenPenghuni.addActionListener(evt -> {
-            JOptionPane.showMessageDialog(this, "Membuka Modul Manajemen Penghuni");
-        });
-
-        // 4. Analisis Sewa 
-        btnAnalisisSewa.addActionListener(evt -> {
-            JOptionPane.showMessageDialog(this, "Membuka Modul Analisis Sewa");
-        });
-
-        // 5. Verifikasi Bayar 
-        btnVerifikasiBayar.addActionListener(evt -> {
-            JOptionPane.showMessageDialog(this, "Membuka Modul Verifikasi Pembayaran");
-        });
-
-        // 6. Manajemen Peraturan Kos
-        btnManjamenPeraturanKos.addActionListener(evt -> {
-            JOptionPane.showMessageDialog(this, "Membuka Modul Manajemen Peraturan Kos");
         });
     }
     /**
@@ -216,11 +191,13 @@ public class DashboardPemilik extends javax.swing.JFrame {
     }//GEN-LAST:event_btnDashboardActionPerformed
 
     private void btnManajemenKamarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManajemenKamarActionPerformed
-        // TODO add your handling code here:
+        new ManajemenKamar(pemilik).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnManajemenKamarActionPerformed
 
     private void btnManajemenPenghuniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManajemenPenghuniActionPerformed
-        // TODO add your handling code here:
+        new ManajemenPenghuni(pemilik).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnManajemenPenghuniActionPerformed
 
     private void btnManjamenPeraturanKosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManjamenPeraturanKosActionPerformed

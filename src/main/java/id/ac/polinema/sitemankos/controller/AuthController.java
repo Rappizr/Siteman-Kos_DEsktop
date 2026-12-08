@@ -16,7 +16,7 @@ public class AuthController {
     private final AuthRepository authRepository = new AuthDAO();
     
     public User login(String peran, String noKamar, String pin) throws IllegalArgumentException {
-        if ("Penghuni".equalsIgnoreCase(peran) && (noKamar == null || noKamar.isBlank())) {
+        if ("Penghuni".equalsIgnoreCase(peran) && (noKamar == null || noKamar.trim().isEmpty())) {
             throw new IllegalArgumentException("Nomor Kamar wajib diisi!");
         }
         if (pin == null || !pin.matches("\\d{6}")) {
