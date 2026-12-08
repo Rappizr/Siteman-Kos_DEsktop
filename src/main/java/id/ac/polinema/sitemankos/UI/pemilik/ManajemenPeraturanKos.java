@@ -27,6 +27,10 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
         tampilkanDataKeTabel();
         configureSelectionListener();
         configureWindow();
+        
+        buttonBack.setBorderPainted(false);
+        buttonBack.setFocusPainted(false);
+        buttonBack.setOpaque(false);
     }
     
     private void siapkanTabel() {
@@ -38,6 +42,7 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
         };
         tatibTable.setModel(modelTabel);
         tatibTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tatibTable.setRowHeight(55);
     }
     
     private void tampilkanDataKeTabel() {
@@ -45,9 +50,13 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
         daftarData = controller.ambilSemuaPeraturan();
 
         for (PeraturanKos item : daftarData) {
+            String formatDesk = "<html><body style='width: 190px; padding: 2px 0px;'>" 
+                                 + item.getDeskripsi() 
+                                 + "</body></html>";
+            
             modelTabel.addRow(new Object[]{
                 item.getNamaPeraturan(),
-                item.getDeskripsi()
+                formatDesk
             });
         }
     }
@@ -98,6 +107,7 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
         lblHeader.setText("SITEMAN - KOS");
 
         buttonBack.setText("Kembali");
+        buttonBack.setBorderPainted(false);
         buttonBack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 buttonBackActionPerformed(evt);
@@ -131,6 +141,7 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
         jPanel2.setLayout(new java.awt.GridLayout(1, 2, 6, 6));
 
         editButton.setText("Edit");
+        editButton.setBorderPainted(false);
         editButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 editButtonActionPerformed(evt);
@@ -139,6 +150,7 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
         jPanel2.add(editButton);
 
         hapusButton.setText("Hapus");
+        hapusButton.setBorderPainted(false);
         hapusButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 hapusButtonActionPerformed(evt);
