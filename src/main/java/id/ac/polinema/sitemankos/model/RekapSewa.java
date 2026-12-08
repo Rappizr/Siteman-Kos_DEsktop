@@ -1,58 +1,56 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package id.ac.polinema.sitemankos.model;
 
-import java.util.ArrayList;
-import java.util.List;
+import id.ac.polinema.sitemankos.util.DatabaseConnection;
+import java.sql.Connection;
+import java.sql.Date;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- *
- * @author hp
+ * RekapSewa dengan PostgreSQL dan PreparedStatement.
  */
 public class RekapSewa {
-    private final List<RiwayatSewa> daftarSewa = new ArrayList<>();
     private final DateTimeFormatter formatterTanggal = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-    public RekapSewa() {
-        seedDataDummy();
-    }
-    
-    private void seedDataDummy(){
-        tambahRiwayat(new RiwayatSewa("Mukhammad", "1", 500000L, LocalDate.of(2026, 10, 27)));
-        tambahRiwayat(new RiwayatSewa("Sesilla Ayu Ningrum", "2", 500000L, LocalDate.of(2026, 10, 27)));
-        tambahRiwayat(new RiwayatSewa("Ridwan", "3", 500000L, LocalDate.of(2026, 10, 25)));
-        tambahRiwayat(new RiwayatSewa("Mukhammad", "1", 500000L, LocalDate.of(2026, 11, 2)));
-        tambahRiwayat(new RiwayatSewa("Sesilla Ayu Ningrum", "2", 500000L, LocalDate.of(2026, 11, 2)));
+    public List<RiwayatSewa> getDaftarSewa() {
+        return filterByTanggal(null);
     }
 
-    private void tambahRiwayat(RiwayatSewa riwayatSewa) {
-        if (riwayatSewa != null) {
-            daftarSewa.add(riwayatSewa);
-        }
-    }
-    public List<RiwayatSewa> getDaftarSewa() {
-        return daftarSewa;
-    }
-    
     public List<RiwayatSewa> filterByTanggal(LocalDate tanggalFilter) {
-        if (tanggalFilter == null) {
-            return new ArrayList<>(daftarSewa);
-        }
         List<RiwayatSewa> hasil = new ArrayList<>();
-        for (RiwayatSewa item : daftarSewa) {
-            if (tanggalFilter.equals(item.getTanggal())) {
-                hasil.add(item);
+        String sql = (tanggalFilter == null)
+                ? "SELECT nama_penghuni, nomor_kamar, nominal, tanggal FROM riwayat_sewa ORDER BY id"
+                : "SELECT nama_penghuni, nomor_kamar, nominal, tanggal FROM riwayat_sewa WHERE tanggal = ? ORDER BY id";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            if (tanggalFilter != null) {
+                ps.setDate(1, Date.valueOf(tanggalFilter));
             }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Date tgl = rs.getDate("tanggal");
+                    hasil.add(new RiwayatSewa(
+                            rs.getString("nama_penghuni"),
+                            rs.getString("nomor_kamar"),
+                            rs.getLong("nominal"),
+                            tgl != null ? tgl.toLocalDate() : null
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mengambil data riwayat sewa: " + e.getMessage(), e);
         }
         return hasil;
     }
 
     public long hitungTotalPemasukkan() {
-        return hitungTotalPemasukkan(daftarSewa);
+        return hitungTotalPemasukkan(getDaftarSewa());
     }
 
     public long hitungTotalPemasukkan(List<RiwayatSewa> data) {

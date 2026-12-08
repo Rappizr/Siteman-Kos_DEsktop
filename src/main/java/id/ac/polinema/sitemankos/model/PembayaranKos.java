@@ -10,6 +10,7 @@ import java.time.LocalDate;
  * @author hp
  */
 public class PembayaranKos {
+    private int id;
     private final String namaPenghuni;
     private final String kamar;
     private final String jenis;
@@ -19,6 +20,12 @@ public class PembayaranKos {
     
     public PembayaranKos(String namaPenghuni, String kamar, String jenis,
                          long nominal, LocalDate tanggal, StatusPembayaran status) {
+        this(0, namaPenghuni, kamar, jenis, nominal, tanggal, status);
+    }
+
+    public PembayaranKos(int id, String namaPenghuni, String kamar, String jenis,
+                         long nominal, LocalDate tanggal, StatusPembayaran status) {
+        this.id = id;
         this.namaPenghuni = namaPenghuni;
         this.kamar = kamar;
         this.jenis = jenis;
@@ -27,6 +34,14 @@ public class PembayaranKos {
         this.status = (status == null || status == StatusPembayaran.SEMUA)
                 ? StatusPembayaran.PENDING
                 : status;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
     
     public String getNamaPenghuni() {

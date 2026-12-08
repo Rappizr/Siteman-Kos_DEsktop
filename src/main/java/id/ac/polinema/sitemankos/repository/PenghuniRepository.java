@@ -2,20 +2,22 @@ package id.ac.polinema.sitemankos.repository;
 
 import id.ac.polinema.sitemankos.dao.PenghuniDAO;
 import id.ac.polinema.sitemankos.model.Penghuni;
+import id.ac.polinema.sitemankos.util.DatabaseConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Repository Penghuni - Collection (ArrayList) + Singleton
+ * Repository Penghuni dengan PostgreSQL dan PreparedStatement + Singleton.
  */
 public class PenghuniRepository implements PenghuniDAO {
     private static PenghuniRepository instance;
 
-    private final List<Penghuni> daftarPenghuni = new ArrayList<>();
-    private int idOtomatis = 1;
-
     private PenghuniRepository() {
-        // kosong di awal, diisi lewat form
     }
 
     public static synchronized PenghuniRepository getInstance() {
@@ -25,57 +27,98 @@ public class PenghuniRepository implements PenghuniDAO {
         return instance;
     }
 
+    private Penghuni mapRowToPenghuni(ResultSet rs) throws SQLException {
+        return new Penghuni(
+                rs.getInt("id"),
+                rs.getString("nama"),
+                rs.getString("no_wa"),
+                rs.getString("email"),
+                rs.getString("pin"),
+                rs.getString("no_kamar")
+        );
+    }
+
     @Override
     public List<Penghuni> ambilSemua() {
-        return new ArrayList<>(daftarPenghuni);
+        List<Penghuni> list = new ArrayList<>();
+        String sql = "SELECT id, nama, no_wa, email, pin, no_kamar FROM penghuni ORDER BY id";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(mapRowToPenghuni(rs));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mengambil data penghuni: " + e.getMessage(), e);
+        }
+        return list;
     }
 
     @Override
     public Penghuni ambilById(int id) {
-        return daftarPenghuni.stream()
-                .filter(p -> p.getId() == id)
-                .findFirst()
-                .orElse(null);
+        String sql = "SELECT id, nama, no_wa, email, pin, no_kamar FROM penghuni WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRowToPenghuni(rs);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mengambil penghuni by ID: " + e.getMessage(), e);
+        }
+        return null;
     }
 
     @Override
     public void tambah(Penghuni penghuni) {
-        // set id via reflection-safe way: recreate dengan id baru
-        // karena Penghuni tidak punya setter id, kita assign via field protected di parent
-        // Solusi: buat helper di model atau set id di constructor.
-        // Untuk simplicity, kita override dengan constructor baru.
-        Penghuni denganId = new Penghuni(
-                idOtomatis++,
-                penghuni.getNama(),
-                penghuni.getNoWa(),
-                penghuni.getEmail(),
-                // pin tidak exposed di getter, hardcode default / asumsikan dari form
-                "123456",
-                penghuni.getNoKamar()
-        );
-        daftarPenghuni.add(denganId);
+        tambah(penghuni.getNama(), penghuni.getNoWa(), penghuni.getEmail(), "123456", penghuni.getNoKamar());
     }
 
     /**
      * Overloading: tambah dengan parameter lengkap (termasuk pin)
      */
     public void tambah(String nama, String noWa, String email, String pin, String noKamar) {
-        Penghuni p = new Penghuni(idOtomatis++, nama, noWa, email, pin, noKamar);
-        daftarPenghuni.add(p);
+        String sql = "INSERT INTO penghuni (nama, no_wa, email, pin, no_kamar) VALUES (?, ?, ?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, nama);
+            ps.setString(2, noWa);
+            ps.setString(3, email);
+            ps.setString(4, pin);
+            ps.setString(5, noKamar);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal menambah penghuni: " + e.getMessage(), e);
+        }
     }
 
     @Override
     public void ubah(Penghuni penghuni) {
-        for (int i = 0; i < daftarPenghuni.size(); i++) {
-            if (daftarPenghuni.get(i).getId() == penghuni.getId()) {
-                daftarPenghuni.set(i, penghuni);
-                return;
-            }
+        String sql = "UPDATE penghuni SET nama = ?, no_wa = ?, email = ?, no_kamar = ? WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, penghuni.getNama());
+            ps.setString(2, penghuni.getNoWa());
+            ps.setString(3, penghuni.getEmail());
+            ps.setString(4, penghuni.getNoKamar());
+            ps.setInt(5, penghuni.getId());
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mengubah penghuni: " + e.getMessage(), e);
         }
     }
 
     @Override
     public void hapus(int id) {
-        daftarPenghuni.removeIf(p -> p.getId() == id);
+        String sql = "DELETE FROM penghuni WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal menghapus penghuni: " + e.getMessage(), e);
+        }
     }
 }
