@@ -28,6 +28,8 @@ public class ManajemenPenghuni extends JFrame {
     private JTable tabelPenghuni;
     private List<Penghuni> daftarData;
     private Pemilik pemilik;
+    
+    
 
     public ManajemenPenghuni() {
         this(null);

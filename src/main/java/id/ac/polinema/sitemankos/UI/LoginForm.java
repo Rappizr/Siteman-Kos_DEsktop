@@ -18,7 +18,7 @@ public class LoginForm extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setTitle("SITEMAN - KOS | Login");
         setLocationRelativeTo(null);
-        txtAkun.setToolTipText("Masukkan nomor kamar penghuni (contoh: A01)");
+        txtAkun.setToolTipText("Masukkan nomor kamar penghuni (contoh: 1)");
         txtPin.setToolTipText("Masukkan PIN 6 digit");
        
         aturModePeran(false);

@@ -22,15 +22,6 @@ public class DashboardPemilik extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         setTitle("SITEMAN - KOS | Dashboard Pemilik");
-        aturEVentTombol();
-    }
-    
-    public DashboardPemilik(Pemilik pemilik){
-        this();
-        this.pemilik = pemilik;
-        if (pemilik != null) {
-            lblRole.setText("Pemilik: "+ pemilik.getNama());
-        }
         
         btnDashboard.setFocusPainted(false);
         btnManajemenKamar.setFocusPainted(false);
@@ -39,16 +30,15 @@ public class DashboardPemilik extends javax.swing.JFrame {
         btnVerifikasiBayar.setFocusPainted(false);
         btnManjamenPeraturanKos.setFocusPainted(false);
     }
-
-    private void aturEVentTombol(){
-        // Dashboard ringkasan (tombol lain ditangani di *ActionPerformed)
-        btnDashboard.addActionListener(evt -> {
-            String info = (pemilik != null) ? pemilik.getInfoHeader() : "Pemilik Kos";
-            JOptionPane.showMessageDialog(this,
-                    "Ringkasan Kos - " + info + "\nStatus Sistem: Aktif",
-                    "Dashboard Utama", JOptionPane.INFORMATION_MESSAGE);
-        });
+    
+    public DashboardPemilik(Pemilik pemilik){
+        this();
+        this.pemilik = pemilik;
+        if (pemilik != null) {
+            lblRole.setText("Pemilik: "+ pemilik.getNama());
+        }
     }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -188,6 +178,12 @@ public class DashboardPemilik extends javax.swing.JFrame {
 
     private void btnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboardActionPerformed
         // TODO add your handling code here:
+        if (this.pemilik != null) {
+            new RingkasanDashboard(this.pemilik).setVisible(true);
+        } else {
+            new RingkasanDashboard().setVisible(true);
+        }
+        this.dispose();
     }//GEN-LAST:event_btnDashboardActionPerformed
 
     private void btnManajemenKamarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManajemenKamarActionPerformed
