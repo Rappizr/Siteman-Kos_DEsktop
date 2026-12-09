@@ -44,7 +44,7 @@ public class VerifBayar extends javax.swing.JFrame {
     
     private StatusPembayaran getStatusTerpilih() {
         Object selected = semuaStatusBox.getSelectedItem();
-        return StatusPembayaran.fromLabel(selected == null ? "Semua" : selected.toString());
+        return StatusPembayaran.SEMUA;
     }
     
     private void muatDataTabel() {

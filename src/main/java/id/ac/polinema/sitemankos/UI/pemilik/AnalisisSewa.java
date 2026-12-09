@@ -12,7 +12,10 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-
+import id.ac.polinema.sitemankos.dao.AnalisisSewaDAO;
+import id.ac.polinema.sitemankos.model.RekapSewa;
+import id.ac.polinema.sitemankos.model.RiwayatSewa;
+import id.ac.polinema.sitemankos.repository.AnalisisSewaRepository;
 
 /**
  *
@@ -21,6 +24,7 @@ import javax.swing.table.DefaultTableModel;
 public class AnalisisSewa extends javax.swing.JFrame {
 
     private final RekapSewa rekapSewa = new RekapSewa();
+    private final AnalisisSewaRepository analisisSewaRepo = new AnalisisSewaDAO();
     private DefaultTableModel tableModel;
     private LocalDate tanggalAktif = null;
     
