@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import id.ac.polinema.sitemankos.util.PasswordHasher;
 
 /**
  * AuthDAO dengan PostgreSQL dan PreparedStatement.
@@ -24,7 +25,7 @@ public class AuthDAO implements AuthRepository {
             String sql = "SELECT id, nama, no_wa, email, pin, nama_bank, no_rekening FROM pemilik WHERE pin = ? LIMIT 1";
             try (Connection conn = DatabaseConnection.getConnection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setString(1, pin);
+                ps.setString(1, PasswordHasher.hash(pin));
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
                         return new Pemilik(
@@ -47,11 +48,11 @@ public class AuthDAO implements AuthRepository {
             String sql = "SELECT id, nama, no_wa, email, pin, no_kamar FROM penghuni "
                     + "WHERE (LOWER(email) = LOWER(?) OR no_wa = ? OR LOWER(no_kamar) = LOWER(?)) AND pin = ? LIMIT 1";
             try (Connection conn = DatabaseConnection.getConnection();
-                 PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, key);
                 ps.setString(2, key);
                 ps.setString(3, key);
-                ps.setString(4, pin);
+                ps.setString(4, PasswordHasher.hash(pin));
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
                         return new Penghuni(

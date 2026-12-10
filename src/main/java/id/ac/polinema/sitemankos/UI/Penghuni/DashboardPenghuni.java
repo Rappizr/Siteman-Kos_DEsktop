@@ -26,6 +26,7 @@ public class DashboardPenghuni extends javax.swing.JFrame {
         btnInfoKamar.setFocusPainted(false);
         btnPeraturanKos.setFocusPainted(false);
         btnRiwayatBayar.setFocusPainted(false);
+        btnLogout.setFocusPainted(false);
     }
     
     public DashboardPenghuni (Penghuni penghuni){
@@ -53,6 +54,7 @@ public class DashboardPenghuni extends javax.swing.JFrame {
         btnRiwayatBayar = new javax.swing.JButton();
         btnPeraturanKos = new javax.swing.JButton();
         btnBayarSewa = new javax.swing.JButton();
+        btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -94,6 +96,13 @@ public class DashboardPenghuni extends javax.swing.JFrame {
             }
         });
 
+        btnLogout.setText("Logout");
+        btnLogout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLogoutActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -108,7 +117,9 @@ public class DashboardPenghuni extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblMenu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(262, 262, 262)))
-                .addGap(170, 170, 170))
+                .addGap(80, 80, 80)
+                .addComponent(btnLogout)
+                .addGap(15, 15, 15))
             .addGroup(layout.createSequentialGroup()
                 .addGap(26, 26, 26)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -126,10 +137,15 @@ public class DashboardPenghuni extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblheader)
-                    .addComponent(lblRole))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblheader)
+                            .addComponent(lblRole)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(btnLogout)))
                 .addGap(34, 34, 34)
                 .addComponent(lblMenu)
                 .addGap(18, 18, 18)
@@ -147,7 +163,8 @@ public class DashboardPenghuni extends javax.swing.JFrame {
 
     private void btnInfoKamarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInfoKamarActionPerformed
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Membuka menu info kamar & tagihan");
+        new KamarTagihan(this.penghuni).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnInfoKamarActionPerformed
 
     private void btnRiwayatBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRiwayatBayarActionPerformed
@@ -162,6 +179,19 @@ public class DashboardPenghuni extends javax.swing.JFrame {
         // TODO add your handling code here:
         JOptionPane.showMessageDialog(this, "Membuka menu bayar sewa");
     }//GEN-LAST:event_btnBayarSewaActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+        int konfirmasi = JOptionPane.showConfirmDialog(this,
+                "Aapakah anda yakin ingin keluar?",
+                "Konfirmasi logout",
+                JOptionPane.YES_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            new LoginForm().setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
      * @param args the command line arguments
@@ -201,6 +231,7 @@ public class DashboardPenghuni extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBayarSewa;
     private javax.swing.JButton btnInfoKamar;
+    private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnPeraturanKos;
     private javax.swing.JButton btnRiwayatBayar;
     private javax.swing.JLabel lblMenu;

@@ -4,7 +4,7 @@
  */
 package id.ac.polinema.sitemankos.model;
 
-
+import id.ac.polinema.sitemankos.UI.Penghuni.DashboardPenghuni;
 import javax.swing.JOptionPane;
 /**
  *
@@ -35,8 +35,9 @@ public class Penghuni extends User {
     @Override
     public void bukaDashboard() {
         JOptionPane.showMessageDialog(null,
-            "Login Berhasil!\nSelamat datang, " + getInfoHeader(),
+            "Login Berhasil!\nSelamat datang, " + getNama() + " - Kamar " + getNoKamar() + " (Penghuni)",
             "Dashboard Penghuni", JOptionPane.INFORMATION_MESSAGE);
+        new DashboardPenghuni(this).setVisible(true);
     }
     
     @Override

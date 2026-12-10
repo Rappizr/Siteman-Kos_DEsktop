@@ -14,6 +14,7 @@ import javax.swing.SwingUtilities;
 public class SitemanKosDesktop {
 
     public static void main(String[] args) {
+        javax.swing.UIManager.put("Button.defaultButtonFollowsFocus", Boolean.FALSE);
         SwingUtilities.invokeLater(() -> {
             new LoginForm().setVisible(true);
         });

@@ -4,6 +4,7 @@
  */
 package id.ac.polinema.sitemankos.UI.pemilik;
 
+import id.ac.polinema.sitemankos.UI.LoginForm;
 import id.ac.polinema.sitemankos.model.Pemilik;
 import javax.swing.JOptionPane;
 
@@ -29,6 +30,7 @@ public class DashboardPemilik extends javax.swing.JFrame {
         btnAnalisisSewa.setFocusPainted(false);
         btnVerifikasiBayar.setFocusPainted(false);
         btnManjamenPeraturanKos.setFocusPainted(false);
+        btnLogout.setFocusPainted(false);
     }
     
     public DashboardPemilik(Pemilik pemilik){
@@ -59,6 +61,7 @@ public class DashboardPemilik extends javax.swing.JFrame {
         btnAnalisisSewa = new javax.swing.JButton();
         btnVerifikasiBayar = new javax.swing.JButton();
         btnManjamenPeraturanKos = new javax.swing.JButton();
+        btnLogout = new javax.swing.JButton();
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
@@ -118,6 +121,13 @@ public class DashboardPemilik extends javax.swing.JFrame {
             }
         });
 
+        btnLogout.setText("Logout");
+        btnLogout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLogoutActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -132,7 +142,9 @@ public class DashboardPemilik extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblMenu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(262, 262, 262)))
-                .addGap(170, 170, 170))
+                .addGap(83, 83, 83)
+                .addComponent(btnLogout)
+                .addGap(15, 15, 15))
             .addGroup(layout.createSequentialGroup()
                 .addGap(26, 26, 26)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -154,10 +166,15 @@ public class DashboardPemilik extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblheader)
-                    .addComponent(lblRole))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblheader)
+                            .addComponent(lblRole)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(15, 15, 15)
+                        .addComponent(btnLogout)))
                 .addGap(34, 34, 34)
                 .addComponent(lblMenu)
                 .addGap(18, 18, 18)
@@ -214,6 +231,19 @@ public class DashboardPemilik extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnVerifikasiBayarActionPerformed
 
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+        int konfirmasi = JOptionPane.showConfirmDialog(this,
+            "Aapakah anda yakin ingin keluar?",
+            "Konfirmasi logout",
+            JOptionPane.YES_OPTION,
+            JOptionPane.QUESTION_MESSAGE);
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            new LoginForm().setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -252,6 +282,7 @@ public class DashboardPemilik extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnalisisSewa;
     private javax.swing.JButton btnDashboard;
+    private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnManajemenKamar;
     private javax.swing.JButton btnManajemenPenghuni;
     private javax.swing.JButton btnManjamenPeraturanKos;
