@@ -82,7 +82,7 @@ public class DashboardPenghuni extends javax.swing.JFrame {
             }
         });
 
-        btnPeraturanKos.setText("Pengaturan Kos");
+        btnPeraturanKos.setText("Peraturan Kos");
         btnPeraturanKos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnPeraturanKosActionPerformed(evt);
@@ -173,6 +173,8 @@ public class DashboardPenghuni extends javax.swing.JFrame {
 
     private void btnPeraturanKosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeraturanKosActionPerformed
         JOptionPane.showMessageDialog(this, "Membuka Peraturan Kos");
+        new PeraturanReadOnly(this.penghuni).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnPeraturanKosActionPerformed
 
     private void btnBayarSewaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBayarSewaActionPerformed
