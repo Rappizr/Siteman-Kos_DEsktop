@@ -7,11 +7,11 @@ import java.util.List;
  * Interface DAO - SOLID: Interface Segregation + Dependency Inversion
  */
 public interface KamarDAO {
-    List<Kamar> ambilSemua();
-    List<Kamar> ambilKamarKosong();
-    Kamar ambilById(int id);
-    Kamar ambilByNomor(String nomorKamar);
-    void tambah(Kamar kamar);
-    void ubah(Kamar kamar);
-    void hapus(int id);
+    List<Kamar> getSemuaKamar();
+    List<Kamar> getSemuaKamarKosong();
+    Kamar getKamarById(int id);
+    Kamar getKamarByNomor(String nomorKamar);
+    void addKamar(Kamar kamar);
+    void editKamar(Kamar kamar);
+    void deleteKamar(int id);
 }
