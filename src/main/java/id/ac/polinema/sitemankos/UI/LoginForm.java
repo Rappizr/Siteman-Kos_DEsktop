@@ -273,7 +273,7 @@ public class LoginForm extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        javax.swing.UIManager.put("Button.defaultButtonFollowsFocus", Boolean.FALSE);
+        javax.swing.UIManager.put("Button.focus", new javax.swing.plaf.ColorUIResource(new java.awt.Color(0, 0, 0, 0)));
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new LoginForm().setVisible(true);

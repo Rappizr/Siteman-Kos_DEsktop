@@ -4,13 +4,11 @@
  */
 package id.ac.polinema.sitemankos.UI.Penghuni;
 
+import id.ac.polinema.sitemankos.controller.TagihanController;
 import id.ac.polinema.sitemankos.model.Penghuni;
-import id.ac.polinema.sitemankos.util.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.NumberFormat;
+import java.util.List;
 import java.util.Locale;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -21,19 +19,17 @@ import javax.swing.table.DefaultTableModel;
 public class KamarTagihan extends javax.swing.JFrame {
     
     private Penghuni penghuni;
+    private final TagihanController controller = new TagihanController();
 
     /**
      * Creates new form KamarTagihan
      */
     public KamarTagihan() {
         initComponents();
-        initComponents();
         setLocationRelativeTo(null);
         setTitle("SITEMAN - KOS | Info Kamar & Tagihan");
         btnBack.setFocusPainted(false);
         btnBayar.setFocusPainted(false);
-
-        btnBack.addActionListener(evt -> kembaliKeDashboard());
         btnBayar.addActionListener(evt -> ajukanPembayaranSewa());
     }
 
@@ -89,6 +85,11 @@ public class KamarTagihan extends javax.swing.JFrame {
         lblHargaBulanan.setText("Harga Bulanan : 0");
 
         btnBack.setText("Kembali");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel1.setText("Daftar Tagihan & Pembayaran");
@@ -159,12 +160,18 @@ public class KamarTagihan extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
-                .addComponent(btnBayar))
+                .addGap(18, 18, 18)
+                .addComponent(btnBayar)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        kembaliKeDashboard();
+    }//GEN-LAST:event_btnBackActionPerformed
 
     /**
      * @param args the command line arguments
@@ -230,59 +237,43 @@ public class KamarTagihan extends javax.swing.JFrame {
             return;
         }
 
-        String sqlInfo = "SELECT k.harga_bulanan, p.nama_bank, p.no_rekening, p.nama AS nama_pemilik "
-                       + "FROM kamar k CROSS JOIN pemilik p "
-                       + "WHERE LOWER(k.nomor_kamar) = LOWER(?) LIMIT 1";
-
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sqlInfo)) {
-            ps.setString(1, penghuni.getNoKamar().trim());
-            try (ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()) {
-                    JOptionPane.showMessageDialog(this, "Data harga kamar belum diatur.");
-                    return;
-                }
-
-                long nominal = (long) rs.getDouble("harga_bulanan");
-                String infoRekening = rs.getString("nama_bank") + " - " + rs.getString("no_rekening")
-                                    + " (a.n. " + rs.getString("nama_pemilik") + ")";
-
-                NumberFormat nf = NumberFormat.getInstance(Locale.US);
-                int konfirmasi = JOptionPane.showConfirmDialog(
-                    this,
-                    "Konfirmasi Pembayaran Sewa Bulanan\n\n"
-                    + "Kamar     : " + penghuni.getNoKamar() + "\n"
-                    + "Nominal   : Rp " + nf.format(nominal) + "\n"
-                    + "Transfer  : " + infoRekening + "\n\n"
-                    + "Kirim pengajuan pembayaran sekarang?",
-                    "Bayar Sewa Bulanan",
-                    JOptionPane.YES_NO_OPTION
-                );
-
-                if (konfirmasi == JOptionPane.YES_OPTION) {
-                    String sqlInsert = "INSERT INTO pembayaran_kos (nama_penghuni, kamar, jenis, nominal, tanggal, status) "
-                                     + "VALUES (?, ?, 'Sewa Bulanan', ?, CURRENT_DATE, 'PENDING')";
-                    try (PreparedStatement psInsert = conn.prepareStatement(sqlInsert)) {
-                        psInsert.setString(1, penghuni.getNama());
-                        psInsert.setString(2, penghuni.getNoKamar());
-                        psInsert.setLong(3, nominal);
-                        psInsert.executeUpdate();
-                    }
-
-                    JOptionPane.showMessageDialog(this,
-                        "Pengajuan pembayaran berhasil dikirim! Status: PENDING (menunggu verifikasi pemilik).");
-                    muatDataKamarDanTagihan();
-                }
+        try {
+            Object[] info = controller.ambilInfoRekeningDanHarga(penghuni.getNoKamar());
+            if (info == null) {
+                JOptionPane.showMessageDialog(this, "Data harga kamar belum diatur.");
+                return;
             }
-        } catch (SQLException e) {
+
+            long nominal = (Long) info[0];
+            String infoRekening = info[1] + " - " + info[2] + " (a.n. " + info[3] + ")";
+            NumberFormat nf = NumberFormat.getInstance(Locale.US);
+
+            int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Konfirmasi Pembayaran Sewa Bulanan\n\n"
+                + "Kamar     : " + penghuni.getNoKamar() + "\n"
+                + "Nominal   : Rp " + nf.format(nominal) + "\n"
+                + "Transfer  : " + infoRekening + "\n\n"
+                + "Kirim pengajuan pembayaran sekarang?",
+                "Bayar Sewa Bulanan",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if (konfirmasi == JOptionPane.YES_OPTION) {
+                controller.kirimPengajuanBayar(penghuni.getNama(), penghuni.getNoKamar(), nominal);
+                JOptionPane.showMessageDialog(this,
+                    "Pengajuan pembayaran berhasil dikirim! Status: PENDING (menunggu verifikasi pemilik).");
+                muatDataKamarDanTagihan();
+            }
+            } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,
                 "Gagal memproses pembayaran:\n" + e.getMessage(),
                 "Error Database", JOptionPane.ERROR_MESSAGE);
-        }
+    }
 }
 
     private void muatDataKamarDanTagihan() {
-       String noKamar = penghuni.getNoKamar();
+        String noKamar = penghuni.getNoKamar();
         if (noKamar == null || noKamar.trim().isEmpty()) {
             lblNomorKamar.setText("Nomor Kamar  : Belum ditentukan");
             lblStatusKamar.setText("Status Kamar   : -");
@@ -292,32 +283,18 @@ public class KamarTagihan extends javax.swing.JFrame {
 
         NumberFormat nf = NumberFormat.getInstance(Locale.US);
 
-        String sqlKamar = "SELECT nomor_kamar, tipe, status, harga_bulanan "
-                        + "FROM kamar WHERE LOWER(nomor_kamar) = LOWER(?) LIMIT 1";
-
-        String sqlTagihan = "SELECT tanggal, jenis, nominal, status "
-                          + "FROM pembayaran_kos "
-                          + "WHERE LOWER(kamar) = LOWER(?) AND jenis = 'Sewa Bulanan' "
-                          + "ORDER BY tanggal DESC";
-
-        try (Connection conn = DatabaseConnection.getConnection()) {
-            // 1. Isi label info kamar
-            try (PreparedStatement ps = conn.prepareStatement(sqlKamar)) {
-                ps.setString(1, noKamar.trim());
-                try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        lblNomorKamar.setText("Nomor Kamar  : " + rs.getString("nomor_kamar") + " (" + rs.getString("tipe") + ")");
-                        lblStatusKamar.setText("Status Kamar   : " + rs.getString("status"));
-                        lblHargaBulanan.setText("Harga Bulanan : Rp " + nf.format(rs.getDouble("harga_bulanan")));
-                    } else {
-                        lblNomorKamar.setText("Nomor Kamar  : " + noKamar);
-                        lblStatusKamar.setText("Status Kamar   : Tidak ditemukan");
-                        lblHargaBulanan.setText("Harga Bulanan : Rp 0");
-                    }
-                }
+        try {
+            Object[] detailKamar = controller.ambilDetailKamar(noKamar);
+            if (detailKamar != null) {
+                lblNomorKamar.setText("Nomor Kamar  : " + detailKamar[0] + " (" + detailKamar[1] + ")");
+                lblStatusKamar.setText("Status Kamar   : " + detailKamar[2]);
+                lblHargaBulanan.setText("Harga Bulanan : Rp " + nf.format((Double) detailKamar[3]));
+            } else {
+                lblNomorKamar.setText("Nomor Kamar  : " + noKamar);
+                lblStatusKamar.setText("Status Kamar   : Tidak ditemukan");
+                lblHargaBulanan.setText("Harga Bulanan : Rp 0");
             }
 
-            // 2. Isi tabel riwayat/status tagihan sewa bulanan
             DefaultTableModel model = new DefaultTableModel(
                 new Object[]{"Tanggal", "Tagihan", "Nominal", "Status"}, 0
             ) {
@@ -327,20 +304,15 @@ public class KamarTagihan extends javax.swing.JFrame {
                 }
             };
 
-            try (PreparedStatement ps = conn.prepareStatement(sqlTagihan)) {
-                ps.setString(1, noKamar.trim());
-                try (ResultSet rs = ps.executeQuery()) {
-                    while (rs.next()) {
-                        model.addRow(new Object[]{
-                            rs.getDate("tanggal"),
-                            rs.getString("jenis"),
-                            "Rp " + nf.format(rs.getLong("nominal")),
-                            rs.getString("status")
-                        });
-                    }
-                }
+            List<Object[]> daftar = controller.ambilDaftarTagihan(noKamar);
+            for (Object[] row : daftar) {
+                model.addRow(new Object[]{
+                    row[0],
+                    row[1],
+                    "Rp " + nf.format((Long) row[2]),
+                    row[3]
+                });
             }
-
             tblTagihan.setModel(model);
 
         } catch (SQLException e) {
