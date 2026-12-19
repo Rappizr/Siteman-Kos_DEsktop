@@ -7,6 +7,7 @@ package id.ac.polinema.sitemankos.UI.Penghuni;
 import id.ac.polinema.sitemankos.controller.PeraturanController;
 import id.ac.polinema.sitemankos.model.Penghuni;
 import id.ac.polinema.sitemankos.model.PeraturanKos;
+import id.ac.polinema.sitemankos.util.TextWrap;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
@@ -53,6 +54,7 @@ public class PeraturanReadOnly extends javax.swing.JFrame {
         tatibTable.setModel(modelTabel);
         tatibTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tatibTable.setRowHeight(55);
+        tatibTable.getColumnModel().getColumn(1).setCellRenderer(new TextWrap());
     }
     
     private void tampilkanDataKeTabel() {
@@ -61,14 +63,10 @@ public class PeraturanReadOnly extends javax.swing.JFrame {
             List<PeraturanKos> daftarData = controller.ambilSemuaPeraturan();
 
             for (PeraturanKos item : daftarData) {
-                String formatDesk = "<html><body style='width: 170px; padding: 2px 0px;'>"
-                        + item.getDeskripsi()
-                        + "</body></html>";
-
                 modelTabel.addRow(new Object[]{
                     item.getNamaPeraturan(),
-                    formatDesk
-                });
+                    item.getDeskripsi()
+            });
             }
         } catch (RuntimeException e) {
             JOptionPane.showMessageDialog(this,

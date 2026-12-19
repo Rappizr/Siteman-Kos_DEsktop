@@ -10,7 +10,15 @@ import id.ac.polinema.sitemankos.repository.PeraturanRepository;
 import java.util.List;
 
 public class PeraturanController {
-    private final PeraturanDAO repository = new PeraturanRepository();
+    private final PeraturanDAO repository;
+    
+    public PeraturanController() {
+        this.repository = new PeraturanRepository();
+    }
+
+    public PeraturanController(PeraturanDAO repository) {
+        this.repository = repository;
+    }
 
     public List<PeraturanKos> ambilSemuaPeraturan() {
         return repository.ambilSemua();

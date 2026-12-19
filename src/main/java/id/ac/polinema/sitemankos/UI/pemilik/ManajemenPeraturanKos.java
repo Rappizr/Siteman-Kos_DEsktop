@@ -4,6 +4,7 @@
  */
 package id.ac.polinema.sitemankos.UI.pemilik;
 
+import id.ac.polinema.sitemankos.util.TextWrap;
 import id.ac.polinema.sitemankos.controller.PeraturanController;
 import id.ac.polinema.sitemankos.model.PeraturanKos;
 import java.util.List;
@@ -43,22 +44,23 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
         tatibTable.setModel(modelTabel);
         tatibTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tatibTable.setRowHeight(55);
+        tatibTable.getColumnModel().getColumn(1).setCellRenderer(new TextWrap());
     }
     
     private void tampilkanDataKeTabel() {
-        modelTabel.setRowCount(0);
-        daftarData = controller.ambilSemuaPeraturan();
+        try {
+            modelTabel.setRowCount(0);
+            daftarData = controller.ambilSemuaPeraturan();
 
-        for (PeraturanKos item : daftarData) {
-            String formatDesk = "<html><body style='width: 190px; padding: 2px 0px;'>" 
-                                 + item.getDeskripsi() 
-                                 + "</body></html>";
-            
-            modelTabel.addRow(new Object[]{
-                item.getNamaPeraturan(),
-                formatDesk
-            });
-        }
+            for (PeraturanKos item : daftarData) {
+                modelTabel.addRow(new Object[]{
+                    item.getNamaPeraturan(),
+                    item.getDeskripsi()
+                });
+            }
+    } catch (RuntimeException e) {
+        JOptionPane.showMessageDialog(this, "Gagal memuat peraturan kos:\n" + e.getMessage(),
+                "Kesalahan Database",JOptionPane.ERROR_MESSAGE);}
     }
     
     private void configureWindow() {

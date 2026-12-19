@@ -180,6 +180,8 @@ public class DashboardPenghuni extends javax.swing.JFrame {
     private void btnBayarSewaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBayarSewaActionPerformed
         // TODO add your handling code here:
         JOptionPane.showMessageDialog(this, "Membuka menu bayar sewa");
+        new BayarSewa(this.penghuni).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnBayarSewaActionPerformed
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed

@@ -13,7 +13,7 @@ public class PeraturanKos {
     }
 
     public PeraturanKos(int id, String namaPeraturan, String deskripsi) {
-        this.id = id;
+        setId(id);
         setNamaPeraturan(namaPeraturan);
         setDeskripsi(deskripsi);
     }
@@ -23,6 +23,9 @@ public class PeraturanKos {
     }
 
     public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("ID tidak boleh negatif");
+        }
         this.id = id;
     }
 
@@ -34,7 +37,7 @@ public class PeraturanKos {
         if (namaPeraturan == null || namaPeraturan.trim().isEmpty()) {
             throw new IllegalArgumentException("Peraturan tidak boleh kosong");
         }
-        this.namaPeraturan = namaPeraturan;
+        this.namaPeraturan = namaPeraturan.trim();
     }
 
     public String getDeskripsi() {
@@ -45,7 +48,7 @@ public class PeraturanKos {
         if (deskripsi == null || deskripsi.trim().isEmpty()) {
             throw new IllegalArgumentException("Deskripsi peraturan tidak boleh kosong");
         }
-        this.deskripsi = deskripsi;
+        this.deskripsi = deskripsi.trim();
     } 
     
     @Override
