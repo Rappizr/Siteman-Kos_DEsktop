@@ -3,7 +3,6 @@ package id.ac.polinema.sitemankos.repository;
 import id.ac.polinema.sitemankos.dao.KamarDAO;
 import id.ac.polinema.sitemankos.model.Kamar;
 import id.ac.polinema.sitemankos.model.KamarStandar;
-import id.ac.polinema.sitemankos.model.KamarVIP;
 import id.ac.polinema.sitemankos.model.StatusKamar;
 import id.ac.polinema.sitemankos.util.DatabaseConnection;
 import java.sql.Connection;
@@ -37,9 +36,7 @@ public class KamarRepository implements KamarDAO {
         String statusStr = rs.getString("status");
         double harga = rs.getDouble("harga_bulanan");
 
-        Kamar kamar = "VIP".equalsIgnoreCase(tipe)
-                ? new KamarVIP(id, nomor, harga)
-                : new KamarStandar(id, nomor, harga);
+        Kamar kamar = new KamarStandar(id, nomor, harga);
         if (statusStr != null) {
             kamar.setStatus(StatusKamar.valueOf(statusStr.trim().toUpperCase()));
         }
@@ -47,7 +44,7 @@ public class KamarRepository implements KamarDAO {
     }
 
     @Override
-    public List<Kamar> ambilSemua() {
+    public List<Kamar> getSemuaKamar() {
         List<Kamar> list = new ArrayList<>();
         String sql = "SELECT id, nomor_kamar, tipe, status, harga_bulanan FROM kamar ORDER BY id";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -63,7 +60,7 @@ public class KamarRepository implements KamarDAO {
     }
 
     @Override
-    public List<Kamar> ambilKamarKosong() {
+    public List<Kamar> getSemuaKamarKosong() {
         List<Kamar> list = new ArrayList<>();
         String sql = "SELECT id, nomor_kamar, tipe, status, harga_bulanan FROM kamar WHERE status = ? ORDER BY id";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -81,7 +78,7 @@ public class KamarRepository implements KamarDAO {
     }
 
     @Override
-    public Kamar ambilById(int id) {
+    public Kamar getKamarById(int id) {
         String sql = "SELECT id, nomor_kamar, tipe, status, harga_bulanan FROM kamar WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -98,7 +95,7 @@ public class KamarRepository implements KamarDAO {
     }
 
     @Override
-    public Kamar ambilByNomor(String nomorKamar) {
+    public Kamar getKamarByNomor(String nomorKamar) {
         if (nomorKamar == null) return null;
         String sql = "SELECT id, nomor_kamar, tipe, status, harga_bulanan FROM kamar WHERE UPPER(nomor_kamar) = UPPER(?)";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -116,7 +113,7 @@ public class KamarRepository implements KamarDAO {
     }
 
     @Override
-    public void tambah(Kamar kamar) {
+    public void addKamar(Kamar kamar) {
         String sql = "INSERT INTO kamar (nomor_kamar, tipe, status, harga_bulanan) VALUES (?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -136,7 +133,7 @@ public class KamarRepository implements KamarDAO {
     }
 
     @Override
-    public void ubah(Kamar kamarBaru) {
+    public void editKamar(Kamar kamarBaru) {
         String sql = "UPDATE kamar SET nomor_kamar = ?, tipe = ?, status = ?, harga_bulanan = ? WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -152,7 +149,7 @@ public class KamarRepository implements KamarDAO {
     }
 
     @Override
-    public void hapus(int id) {
+    public void deleteKamar(int id) {
         String sql = "DELETE FROM kamar WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
