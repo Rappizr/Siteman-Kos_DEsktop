@@ -24,8 +24,14 @@ public class RekapSewa {
     public List<RiwayatSewa> filterByTanggal(LocalDate tanggalFilter) {
         List<RiwayatSewa> hasil = new ArrayList<>();
         String sql = (tanggalFilter == null)
-                ? "SELECT nama_penghuni, nomor_kamar, nominal, tanggal FROM riwayat_sewa ORDER BY id"
-                : "SELECT nama_penghuni, nomor_kamar, nominal, tanggal FROM riwayat_sewa WHERE tanggal = ? ORDER BY id";
+                ? "SELECT nama_penghuni, kamar AS nomor_kamar, nominal, tanggal "
+                + "FROM pembayaran_kos "
+                + "WHERE UPPER(status) IN ('DITERIMA', 'LUNAS') "
+                + "ORDER BY tanggal DESC, id DESC"
+                : "SELECT nama_penghuni, kamar AS nomor_kamar, nominal, tanggal "
+                + "FROM pembayaran_kos "
+                + "WHERE UPPER(status) IN ('DITERIMA', 'LUNAS') AND tanggal = ? "
+                + "ORDER BY tanggal DESC, id DESC";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
