@@ -2,7 +2,6 @@ package id.ac.polinema.sitemankos.repository;
 
 import id.ac.polinema.sitemankos.dao.KamarDAO;
 import id.ac.polinema.sitemankos.model.Kamar;
-import id.ac.polinema.sitemankos.model.KamarStandar;
 import id.ac.polinema.sitemankos.model.StatusKamar;
 import id.ac.polinema.sitemankos.util.DatabaseConnection;
 import java.sql.Connection;
@@ -32,11 +31,10 @@ public class KamarRepository implements KamarDAO {
     private Kamar mapRowToKamar(ResultSet rs) throws SQLException {
         int id = rs.getInt("id");
         String nomor = rs.getString("nomor_kamar");
-        String tipe = rs.getString("tipe");
         String statusStr = rs.getString("status");
         double harga = rs.getDouble("harga_bulanan");
 
-        Kamar kamar = new KamarStandar(id, nomor, harga);
+        Kamar kamar = new Kamar(id, nomor, harga);
         if (statusStr != null) {
             kamar.setStatus(StatusKamar.valueOf(statusStr.trim().toUpperCase()));
         }
@@ -46,7 +44,7 @@ public class KamarRepository implements KamarDAO {
     @Override
     public List<Kamar> getSemuaKamar() {
         List<Kamar> list = new ArrayList<>();
-        String sql = "SELECT id, nomor_kamar, tipe, status, harga_bulanan FROM kamar ORDER BY id";
+        String sql = "SELECT id, nomor_kamar, status, harga_bulanan FROM kamar ORDER BY id";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -62,7 +60,7 @@ public class KamarRepository implements KamarDAO {
     @Override
     public List<Kamar> getSemuaKamarKosong() {
         List<Kamar> list = new ArrayList<>();
-        String sql = "SELECT id, nomor_kamar, tipe, status, harga_bulanan FROM kamar WHERE status = ? ORDER BY id";
+        String sql = "SELECT id, nomor_kamar, status, harga_bulanan FROM kamar WHERE status = ? ORDER BY id";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, StatusKamar.KOSONG.name());
@@ -79,7 +77,7 @@ public class KamarRepository implements KamarDAO {
 
     @Override
     public Kamar getKamarById(int id) {
-        String sql = "SELECT id, nomor_kamar, tipe, status, harga_bulanan FROM kamar WHERE id = ?";
+        String sql = "SELECT id, nomor_kamar, status, harga_bulanan FROM kamar WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
@@ -97,7 +95,7 @@ public class KamarRepository implements KamarDAO {
     @Override
     public Kamar getKamarByNomor(String nomorKamar) {
         if (nomorKamar == null) return null;
-        String sql = "SELECT id, nomor_kamar, tipe, status, harga_bulanan FROM kamar WHERE UPPER(nomor_kamar) = UPPER(?)";
+        String sql = "SELECT id, nomor_kamar, status, harga_bulanan FROM kamar WHERE UPPER(nomor_kamar) = UPPER(?)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nomorKamar.trim());
@@ -114,13 +112,12 @@ public class KamarRepository implements KamarDAO {
 
     @Override
     public void addKamar(Kamar kamar) {
-        String sql = "INSERT INTO kamar (nomor_kamar, tipe, status, harga_bulanan) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO kamar (nomor_kamar, status, harga_bulanan) VALUES (?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, kamar.getNomorKamar());
-            ps.setString(2, kamar.getTipeKamar());
-            ps.setString(3, kamar.getStatus().name());
-            ps.setDouble(4, kamar.getHargaBulanan());
+            ps.setString(2, kamar.getStatus().name());
+            ps.setDouble(3, kamar.getHargaBulanan());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -134,14 +131,13 @@ public class KamarRepository implements KamarDAO {
 
     @Override
     public void editKamar(Kamar kamarBaru) {
-        String sql = "UPDATE kamar SET nomor_kamar = ?, tipe = ?, status = ?, harga_bulanan = ? WHERE id = ?";
+        String sql = "UPDATE kamar SET nomor_kamar = ?, status = ?, harga_bulanan = ? WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, kamarBaru.getNomorKamar());
-            ps.setString(2, kamarBaru.getTipeKamar());
-            ps.setString(3, kamarBaru.getStatus().name());
-            ps.setDouble(4, kamarBaru.getHargaBulanan());
-            ps.setInt(5, kamarBaru.getId());
+            ps.setString(2, kamarBaru.getStatus().name());
+            ps.setDouble(3, kamarBaru.getHargaBulanan());
+            ps.setInt(4, kamarBaru.getId());
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Gagal mengubah kamar: " + e.getMessage(), e);

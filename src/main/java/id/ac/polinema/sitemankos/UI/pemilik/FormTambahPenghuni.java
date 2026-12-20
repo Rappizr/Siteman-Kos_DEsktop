@@ -41,8 +41,6 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         emailField.setToolTipText("Alamat email aktif");
         pinField.setEchoChar('*');
         pinField.setToolTipText("PIN minimal 4 karakter");
-        catatanArea.setLineWrap(true);
-        catatanArea.setWrapStyleWord(true);
         saveButton.setMnemonic('S');
         saveButton.setToolTipText("Simpan penghuni dan tempati kamar terpilih");
         resultLabel.setText(" ");
@@ -50,7 +48,7 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
 
     private void isiDropdownKamarKosong() {
         kamarCombo.removeAllItems();
-        List<Kamar> kosong = kamarController.ambilKamarKosong();
+        List<Kamar> kosong = kamarController.getKamarKosong();
         if (kosong.isEmpty()) {
             kamarCombo.addItem(null);
             kamarCombo.setEnabled(false);
@@ -78,9 +76,6 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         pinField = new javax.swing.JPasswordField();
         lblKamar = new javax.swing.JLabel();
         kamarCombo = new javax.swing.JComboBox<>();
-        lblCatatan = new javax.swing.JLabel();
-        catatanScrollPane = new javax.swing.JScrollPane();
-        catatanArea = new javax.swing.JTextArea();
         setujuCheck = new javax.swing.JCheckBox();
         resultLabel = new javax.swing.JLabel();
         buttonsPanel = new javax.swing.JPanel();
@@ -92,7 +87,7 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         titleLabel.setText("Form Identitas Penghuni");
 
-        formPanel.setLayout(new java.awt.GridLayout(6, 2, 6, 6));
+        formPanel.setLayout(new java.awt.GridLayout(5, 2, 6, 6));
 
         lblNama.setText("Nama Lengkap:");
         formPanel.add(lblNama);
@@ -121,15 +116,6 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         lblKamar.setText("Kamar Kosong:");
         formPanel.add(lblKamar);
         formPanel.add(kamarCombo);
-
-        lblCatatan.setText("Catatan:");
-        formPanel.add(lblCatatan);
-
-        catatanArea.setColumns(20);
-        catatanArea.setRows(3);
-        catatanScrollPane.setViewportView(catatanArea);
-
-        formPanel.add(catatanScrollPane);
 
         setujuCheck.setText("Data identitas penghuni sudah benar");
 
@@ -193,7 +179,6 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         String noWa = noWaField.getText().trim();
         String email = emailField.getText().trim();
         String pin = new String(pinField.getPassword()).trim();
-        String catatan = catatanArea.getText().trim();
         Kamar selected = (Kamar) kamarCombo.getSelectedItem();
 
         if (nama.isEmpty()) {
@@ -231,8 +216,7 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         try {
             String nomorKamar = selected.getNomorKamar();
             penghuniController.tambahPenghuni(nama, noWa, email, pin, nomorKamar);
-            resultLabel.setText("Tersimpan: " + nama + " (" + pin.length() + " PIN digits)"
-                    + (catatan.isEmpty() ? "" : " - " + catatan));
+            resultLabel.setText("Tersimpan: " + nama + " (" + pin.length() + " PIN digits)");
             if (parentFrame != null) {
                 parentFrame.tampilkanDataKeTabel();
             }
@@ -257,12 +241,9 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel buttonsPanel;
     private javax.swing.JButton cancelButton;
-    private javax.swing.JTextArea catatanArea;
-    private javax.swing.JScrollPane catatanScrollPane;
     private javax.swing.JTextField emailField;
     private javax.swing.JPanel formPanel;
     private javax.swing.JComboBox<Kamar> kamarCombo;
-    private javax.swing.JLabel lblCatatan;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblKamar;
     private javax.swing.JLabel lblNama;

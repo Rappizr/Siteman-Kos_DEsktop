@@ -91,7 +91,7 @@ public class ManajemenKamar extends javax.swing.JFrame {
         DefaultTableModel model = (DefaultTableModel) kamarTable.getModel();
         model.setRowCount(0);
 
-        List<Kamar> semua = controller.ambilSemuaKamar();
+        List<Kamar> semua = controller.getSemuaKamar();
         String filterStatus = (String) filterStatusCombo.getSelectedItem();
         boolean hanyaKosong = kosongSajaCheck.isSelected();
 
@@ -332,7 +332,7 @@ public class ManajemenKamar extends javax.swing.JFrame {
         }
 
         selected.setHargaBulanan(hargaBaru);
-        KamarRepository.getInstance().editKamar(selected);
+        controller.editKamar(selected);
         tampilkanDataKeTabel();
         tambahLogAktivitas("Ubah harga kamar " + selected.getNomorKamar() + " -> Rp " + String.format("%,.0f", hargaBaru));
     }//GEN-LAST:event_ubahHargaButtonActionPerformed
@@ -347,7 +347,7 @@ public class ManajemenKamar extends javax.swing.JFrame {
                 "Konfirmasi Hapus", JOptionPane.YES_NO_OPTION);
         if (konfirmasi == JOptionPane.YES_OPTION) {
             try {
-                controller.hapusKamar(selected.getId());
+                controller.deleteKamar(selected.getId());
                 tampilkanDataKeTabel();
                 tambahLogAktivitas("Hapus kamar " + selected.getNomorKamar());
                 JOptionPane.showMessageDialog(this, "Kamar berhasil dihapus.");

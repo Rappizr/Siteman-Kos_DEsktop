@@ -215,19 +215,19 @@ public class DashboardPemilik extends javax.swing.JFrame {
 
     private void btnManjamenPeraturanKosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManjamenPeraturanKosActionPerformed
         // TODO add your handling code here:
-        new ManajemenPeraturanKos().setVisible(true);
+        new ManajemenPeraturanKos(pemilik).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnManjamenPeraturanKosActionPerformed
 
     private void btnAnalisisSewaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnalisisSewaActionPerformed
         // TODO add your handling code here:
-        new AnalisisSewa().setVisible(true);
+        new AnalisisSewa(pemilik).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnAnalisisSewaActionPerformed
 
     private void btnVerifikasiBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerifikasiBayarActionPerformed
         // TODO add your handling code here:
-        new VerifBayar().setVisible(true);
+        new VerifBayar(pemilik).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnVerifikasiBayarActionPerformed
 

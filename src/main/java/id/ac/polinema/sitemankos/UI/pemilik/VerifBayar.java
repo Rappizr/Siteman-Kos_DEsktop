@@ -4,6 +4,7 @@
  */
 package id.ac.polinema.sitemankos.UI.pemilik;
 import id.ac.polinema.sitemankos.model.PembayaranKos;
+import id.ac.polinema.sitemankos.model.Pemilik;
 import id.ac.polinema.sitemankos.model.StatusPembayaran;
 import id.ac.polinema.sitemankos.model.VerifikasiPembayaranService;
 import java.time.LocalDate;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.JFrame;
 
 /**
  *
@@ -23,11 +25,27 @@ public class VerifBayar extends javax.swing.JFrame {
     private final VerifikasiPembayaranService pembayaranService = new VerifikasiPembayaranService();
     private List<PembayaranKos> dataDitampilkan = new ArrayList<>();
     private LocalDate tanggalFilter = null;
+    private Pemilik pemilik;
     
     public VerifBayar() {
+    this(null);
+    }
+    
+    public VerifBayar(Pemilik pemilik) {
+        this.pemilik = pemilik;
         initComponents();
         siapkanTabel();
         muatDataTabel();
+        configureWindow();
+    }
+    
+    private void configureWindow() {
+        setTitle("SITEMAN-KOS | Verifikasi Pembayaran");
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+        if (pemilik != null) {
+            lblRole.setText("Pemilik: " + pemilik.getNama());
+        }
     }
     
     private void siapkanTabel() {
@@ -44,7 +62,10 @@ public class VerifBayar extends javax.swing.JFrame {
     
     private StatusPembayaran getStatusTerpilih() {
         Object selected = semuaStatusBox.getSelectedItem();
+    if (selected == null) {
         return StatusPembayaran.SEMUA;
+    }
+    return StatusPembayaran.fromLabel(selected.toString());
     }
     
     private void muatDataTabel() {
@@ -174,8 +195,8 @@ public class VerifBayar extends javax.swing.JFrame {
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblRole)
-                                .addGap(184, 184, 184)
+                                .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(153, 153, 153)
                                 .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
                                 .addGap(146, 146, 146)
                                 .addComponent(kembaliButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -232,7 +253,7 @@ public class VerifBayar extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void kembaliButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_kembaliButtonActionPerformed
-        new DashboardPemilik().setVisible(true);
+        new DashboardPemilik(pemilik).setVisible(true);
         dispose();
     }//GEN-LAST:event_kembaliButtonActionPerformed
 

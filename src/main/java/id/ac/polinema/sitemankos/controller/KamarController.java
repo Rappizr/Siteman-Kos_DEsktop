@@ -2,15 +2,12 @@ package id.ac.polinema.sitemankos.controller;
 
 import id.ac.polinema.sitemankos.dao.KamarDAO;
 import id.ac.polinema.sitemankos.model.Kamar;
-import id.ac.polinema.sitemankos.model.KamarStandar;
-import id.ac.polinema.sitemankos.model.KamarVIP;
 import id.ac.polinema.sitemankos.model.StatusKamar;
 import id.ac.polinema.sitemankos.repository.KamarRepository;
 import java.util.List;
 
 /**
- * Controller - SOLID: Single Responsibility + Dependency Inversion (depends on DAO interface)
- * Exception handling for business rules
+ * Controller - mengelola logika bisnis dan validasi untuk entitas Kamar.
  */
 public class KamarController {
     private final KamarDAO repository;
@@ -19,57 +16,29 @@ public class KamarController {
         this.repository = KamarRepository.getInstance();
     }
 
-    // Constructor injection for testability (DIP)
     public KamarController(KamarDAO repository) {
         this.repository = repository;
     }
 
-    public List<Kamar> ambilSemuaKamar() {
+    public List<Kamar> getSemuaKamar() {
         return repository.getSemuaKamar();
     }
 
-    public List<Kamar> ambilKamarKosong() {
+    public List<Kamar> getKamarKosong() {
         return repository.getSemuaKamarKosong();
     }
 
-    /**
-     * Overloading: tambah kamar Standar
-     */
-    public void tambahKamarStandar(String nomorKamar, double harga) {
+    public void addKamar(String nomorKamar, double harga) {
         validasiNomorUnik(nomorKamar);
-        Kamar kamar = new KamarStandar(0, nomorKamar, harga);
+        Kamar kamar = new Kamar(0, nomorKamar, harga);
         repository.addKamar(kamar);
     }
 
-    /**
-     * Overloading: tambah kamar VIP
-     */
-    public void tambahKamarVIP(String nomorKamar, double harga) {
-        validasiNomorUnik(nomorKamar);
-        Kamar kamar = new KamarVIP(0, nomorKamar, harga);
-        repository.addKamar(kamar);
+    public void editKamar(Kamar kamar) {
+        repository.editKamar(kamar);
     }
 
-    /**
-     * Method polimorfik: menerima tipe string lalu dispatch ke subclass yang tepat
-     */
-    public void tambahKamar(String tipe, String nomorKamar, double harga) {
-        if (tipe == null) {
-            throw new IllegalArgumentException("Tipe kamar harus diisi");
-        }
-        switch (tipe.trim().toUpperCase()) {
-            case "STANDAR":
-                tambahKamarStandar(nomorKamar, harga);
-                break;
-            case "VIP":
-                tambahKamarVIP(nomorKamar, harga);
-                break;
-            default:
-                throw new IllegalArgumentException("Tipe kamar tidak dikenal: " + tipe);
-        }
-    }
-
-    public void hapusKamar(int id) {
+    public void deleteKamar(int id) {
         Kamar kamar = repository.getKamarById(id);
         if (kamar == null) {
             throw new IllegalArgumentException("Kamar dengan ID " + id + " tidak ditemukan");

@@ -59,8 +59,8 @@
                       <EmptySpace min="-2" pref="442" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="1" attributes="0">
-                      <Component id="lblRole" min="-2" pref="70" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="162" max="-2" attributes="0"/>
+                      <Component id="lblRole" min="-2" pref="125" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="107" max="-2" attributes="0"/>
                       <Component id="lblHeader" pref="290" max="32767" attributes="0"/>
                       <EmptySpace min="-2" pref="80" max="-2" attributes="0"/>
                       <Component id="kembaliButton" min="-2" pref="85" max="-2" attributes="0"/>
@@ -140,7 +140,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="18" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Analisi Sewa"/>
+        <Property name="text" type="java.lang.String" value="Analisis Sewa"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lbltotalPemasukkan">

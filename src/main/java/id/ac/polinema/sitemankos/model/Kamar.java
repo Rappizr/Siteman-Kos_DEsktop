@@ -1,11 +1,9 @@
 package id.ac.polinema.sitemankos.model;
 
 /**
- * Abstract class Kamar - demonstrates Abstraction + Inheritance base.
- * Encapsulation via private fields + getters/setters with validation.
- * Polymorphism via abstract method hitungBiayaSewa() and getTipeKamar().
+ * Class Kamar dengan atribut id, nomorKamar, status, dan hargaBulanan.
  */
-public abstract class Kamar {
+public class Kamar {
     private int id;
     private String nomorKamar;
     private StatusKamar status;
@@ -18,7 +16,6 @@ public abstract class Kamar {
         setHargaBulanan(hargaBulanan);
     }
 
-    // --- Encapsulation: getters & setters with validation ---
     public int getId() {
         return id;
     }
@@ -64,12 +61,13 @@ public abstract class Kamar {
         return status == StatusKamar.KOSONG;
     }
 
-    // --- Abstract methods (Abstraction + Polymorphism) ---
-    public abstract String getTipeKamar();
+    public double hitungBiayaSewa(int jumlahBulan) {
+        if (jumlahBulan <= 0) {
+            throw new IllegalArgumentException("Jumlah bulan harus positif");
+        }
+        return hargaBulanan * jumlahBulan;
+    }
 
-    public abstract double hitungBiayaSewa(int jumlahBulan);
-
-    // Overloading: hitungBiayaSewa with different parameters
     public double hitungBiayaSewa(int jumlahBulan, double diskonPersen) {
         if (diskonPersen < 0 || diskonPersen > 100) {
             throw new IllegalArgumentException("Diskon harus antara 0-100%");
@@ -80,6 +78,6 @@ public abstract class Kamar {
 
     @Override
     public String toString() {
-        return nomorKamar + " (" + getTipeKamar() + ") - " + status.getLabel();
+        return nomorKamar + " - " + status.getLabel();
     }
 }
