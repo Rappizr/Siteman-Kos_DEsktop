@@ -71,7 +71,7 @@
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
         <Property name="columns" type="int" value="2"/>
         <Property name="horizontalGap" type="int" value="6"/>
-        <Property name="rows" type="int" value="6"/>
+        <Property name="rows" type="int" value="5"/>
         <Property name="verticalGap" type="int" value="6"/>
       </Layout>
       <SubComponents>
@@ -125,26 +125,6 @@
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Kamar&gt;"/>
           </AuxValues>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblCatatan">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Catatan:"/>
-          </Properties>
-        </Component>
-        <Container class="javax.swing.JScrollPane" name="catatanScrollPane">
-          <AuxValues>
-            <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
-          </AuxValues>
-
-          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
-          <SubComponents>
-            <Component class="javax.swing.JTextArea" name="catatanArea">
-              <Properties>
-                <Property name="columns" type="int" value="20"/>
-                <Property name="rows" type="int" value="3"/>
-              </Properties>
-            </Component>
-          </SubComponents>
-        </Container>
       </SubComponents>
     </Container>
     <Component class="javax.swing.JCheckBox" name="setujuCheck">
