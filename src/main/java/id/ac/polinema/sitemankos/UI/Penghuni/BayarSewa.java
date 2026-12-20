@@ -39,11 +39,31 @@ public class BayarSewa extends javax.swing.JFrame {
 
         if (penghuni != null) {
             lblRole.setText(" Penghuni - " + penghuni.getNama() + " ");
-            this.hargaSewa = controller.getHargaKamar(penghuni.getNoKamar());
             this.infoRekening = controller.infoRekening();
 
-            transferRadio.setSelected(true);
-            tampilInfoTransfer();
+            boolean punyaTagihan = false;
+            try {
+                punyaTagihan = new id.ac.polinema.sitemankos.repository.TagihanRepository()
+                        .adaTagihanAktif(penghuni.getNoKamar());
+            } catch (java.sql.SQLException e) {
+                System.err.println("Gagal cek tagihan aktif: " + e.getMessage());
+            }
+
+            if (punyaTagihan) {
+                this.hargaSewa = controller.getHargaKamar(penghuni.getNoKamar());
+                transferRadio.setSelected(true);
+                tampilInfoTransfer();
+            } else {
+                this.hargaSewa = 0;
+                transferRadio.setSelected(true);
+                tampilInfoTransfer();
+                bayarField.setText("");
+                bayarField.setEditable(false);
+                transferRadio.setEnabled(false);
+                tunaiRadio.setEnabled(false);
+                sendButton.setEnabled(false);
+                sendButton.setText("Tidak Ada Tagihan");
+            }
         }
     }
     
@@ -270,7 +290,8 @@ public class BayarSewa extends javax.swing.JFrame {
 
     private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
         // TODO add your handling code here:
-        resetForm();
+        new KamarTagihan(this.penghuni).setVisible(true);
+        dispose();
     }//GEN-LAST:event_cancelButtonActionPerformed
 
     private void sendButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sendButtonActionPerformed

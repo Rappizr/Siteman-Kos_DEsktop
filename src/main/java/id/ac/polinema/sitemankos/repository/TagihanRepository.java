@@ -10,11 +10,10 @@ import java.util.List;
 
 public class TagihanRepository {
 
-public Object[] getDetailKamar(String noKamar) throws SQLException {
+    public Object[] getDetailKamar(String noKamar) throws SQLException {
         String sql = "SELECT nomor_kamar, status, harga_bulanan "
-                   + "FROM kamar WHERE LOWER(nomor_kamar) = LOWER(?) LIMIT 1";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "FROM kamar WHERE LOWER(nomor_kamar) = LOWER(?) LIMIT 1";
+        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, noKamar.trim());
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -29,17 +28,16 @@ public Object[] getDetailKamar(String noKamar) throws SQLException {
         return null;
     }
 
-public List<Object[]> getDaftarTagihanSewa(String noKamar) throws SQLException {
+    public List<Object[]> getDaftarTagihanSewa(String noKamar) throws SQLException {
         List<Object[]> list = new ArrayList<>();
         String sql = "SELECT tanggal, jenis, nominal, status "
-                   + "FROM pembayaran_kos "
-                   + "WHERE LOWER(kamar) = LOWER(?) "
-                   + "AND jenis = 'Sewa Bulanan' "
-                   + "AND UPPER(status) NOT IN ('DITERIMA', 'LUNAS') "
-                   + "AND tanggal <= CURRENT_DATE "
-                   + "ORDER BY tanggal DESC";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "FROM pembayaran_kos "
+                + "WHERE LOWER(kamar) = LOWER(?) "
+                + "AND jenis = 'Sewa Bulanan' "
+                + "AND UPPER(status) NOT IN ('DITERIMA', 'LUNAS') "
+                + "AND tanggal <= CURRENT_DATE "
+                + "ORDER BY tanggal DESC";
+        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, noKamar.trim());
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -54,11 +52,11 @@ public List<Object[]> getDaftarTagihanSewa(String noKamar) throws SQLException {
         }
         return list;
     }
-    
+
     public void buatTagihanAwal(String namaPenghuni, String noKamar) throws SQLException {
         String sqlHarga = "SELECT harga_bulanan FROM kamar WHERE LOWER(nomor_kamar) = LOWER(?) LIMIT 1";
         String sqlInsert = "INSERT INTO pembayaran_kos (nama_penghuni, kamar, jenis, nominal, tanggal, status) "
-                         + "VALUES (?, ?, 'Sewa Bulanan', ?, CURRENT_DATE, 'BELUM_BAYAR')";
+                + "VALUES (?, ?, 'Sewa Bulanan', ?, CURRENT_DATE, 'BELUM_BAYAR')";
 
         try (Connection conn = DatabaseConnection.getConnection()) {
             long nominal = 0;
@@ -81,15 +79,15 @@ public List<Object[]> getDaftarTagihanSewa(String noKamar) throws SQLException {
             }
         }
     }
-    
+
     public void buatTagihanBulanDepan(String namaPenghuni, String noKamar, long nominal) throws SQLException {
         String sqlCek = "SELECT COUNT(*) FROM pembayaran_kos "
-                      + "WHERE LOWER(kamar) = LOWER(?) "
-                      + "AND jenis = 'Sewa Bulanan' "
-                      + "AND UPPER(status) IN ('BELUM_BAYAR', 'PENDING', 'DITOLAK')";
+                + "WHERE LOWER(kamar) = LOWER(?) "
+                + "AND jenis = 'Sewa Bulanan' "
+                + "AND UPPER(status) IN ('BELUM_BAYAR', 'PENDING', 'DITOLAK')";
 
         String sqlInsert = "INSERT INTO pembayaran_kos (nama_penghuni, kamar, jenis, nominal, tanggal, status) "
-                         + "VALUES (?, ?, 'Sewa Bulanan', ?, CURRENT_DATE + INTERVAL '1 month', 'BELUM_BAYAR')";
+                + "VALUES (?, ?, 'Sewa Bulanan', ?, CURRENT_DATE + INTERVAL '1 month', 'BELUM_BAYAR')";
 
         try (Connection conn = DatabaseConnection.getConnection()) {
             // Cek dulu supaya tidak dobel jika tagihan berikutnya sudah ada
@@ -113,10 +111,9 @@ public List<Object[]> getDaftarTagihanSewa(String noKamar) throws SQLException {
 
     public Object[] getInfoPembayaran(String noKamar) throws SQLException {
         String sql = "SELECT k.harga_bulanan, p.nama_bank, p.no_rekening, p.nama AS nama_pemilik "
-                   + "FROM kamar k CROSS JOIN pemilik p "
-                   + "WHERE LOWER(k.nomor_kamar) = LOWER(?) LIMIT 1";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "FROM kamar k CROSS JOIN pemilik p "
+                + "WHERE LOWER(k.nomor_kamar) = LOWER(?) LIMIT 1";
+        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, noKamar.trim());
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -132,24 +129,38 @@ public List<Object[]> getDaftarTagihanSewa(String noKamar) throws SQLException {
         return null;
     }
 
-public void ajukanPembayaran(String namaPenghuni, String noKamar, long nominal) throws SQLException {
+    public void ajukanPembayaran(String namaPenghuni, String noKamar, long nominal) throws SQLException {
         String sql = "UPDATE pembayaran_kos "
-                   + "SET status = 'PENDING', tanggal = CURRENT_DATE "
-                   + "WHERE LOWER(kamar) = LOWER(?) "
-                   + "AND jenis = 'Sewa Bulanan' "
-                   + "AND status IN ('BELUM_BAYAR', 'DITOLAK')";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "SET status = 'PENDING', tanggal = CURRENT_DATE "
+                + "WHERE LOWER(kamar) = LOWER(?) "
+                + "AND jenis = 'Sewa Bulanan' "
+                + "AND status IN ('BELUM_BAYAR', 'DITOLAK')";
+        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, noKamar.trim());
             ps.executeUpdate();
         }
     }
-    
+
     public boolean adaTagihanPending(String noKamar) throws SQLException {
         String sql = "SELECT COUNT(*) FROM pembayaran_kos "
-                   + "WHERE LOWER(kamar) = LOWER(?) AND jenis = 'Sewa Bulanan' AND status = 'PENDING'";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                + "WHERE LOWER(kamar) = LOWER(?) AND jenis = 'Sewa Bulanan' AND status = 'PENDING'";
+        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, noKamar.trim());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean adaTagihanAktif(String noKamar) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM pembayaran_kos "
+                + "WHERE LOWER(kamar) = LOWER(?) "
+                + "AND jenis = 'Sewa Bulanan' "
+                + "AND status IN ('BELUM_BAYAR', 'DITOLAK')";
+        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, noKamar.trim());
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
