@@ -36,6 +36,7 @@ public List<Object[]> getDaftarTagihanSewa(String noKamar) throws SQLException {
                    + "WHERE LOWER(kamar) = LOWER(?) "
                    + "AND jenis = 'Sewa Bulanan' "
                    + "AND UPPER(status) NOT IN ('DITERIMA', 'LUNAS') "
+                   + "AND tanggal <= CURRENT_DATE "
                    + "ORDER BY tanggal DESC";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
