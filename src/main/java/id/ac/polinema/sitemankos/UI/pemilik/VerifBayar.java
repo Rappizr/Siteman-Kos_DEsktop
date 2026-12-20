@@ -195,8 +195,8 @@ public class VerifBayar extends javax.swing.JFrame {
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(153, 153, 153)
+                                .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(91, 91, 91)
                                 .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
                                 .addGap(146, 146, 146)
                                 .addComponent(kembaliButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -294,18 +294,56 @@ public class VerifBayar extends javax.swing.JFrame {
 
     private void btnTerimaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTerimaActionPerformed
         PembayaranKos bayar = getPembayaranTerpilih();
-        if (bayar != null) {
-            pembayaranService.terimaPembayaran(bayar);
-            muatDataTabel();
-        }
+    if (bayar != null) {
+        pembayaranService.terimaPembayaran(bayar);
+        muatDataTabel();
+        JOptionPane.showMessageDialog(
+                this,
+                "Pembayaran dari " + bayar.getNamaPenghuni()
+                        + " (Kamar " + bayar.getKamar() + ") telah DITERIMA.",
+                "Pembayaran Diterima",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
     }//GEN-LAST:event_btnTerimaActionPerformed
 
     private void btnTolakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTolakActionPerformed
         PembayaranKos bayar = getPembayaranTerpilih();
-        if (bayar != null) {
-            pembayaranService.tolakPembayaran(bayar);
-            muatDataTabel();
+    if (bayar != null) {
+        String alasan = JOptionPane.showInputDialog(
+                this,
+                "Masukkan alasan penolakan untuk " + bayar.getNamaPenghuni() + ":",
+                "Alasan Penolakan",
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        // Jika klik Cancel atau tutup dialog
+        if (alasan == null) {
+            return;
         }
+
+        String alasanTrimmed = alasan.trim();
+        if (alasanTrimmed.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Alasan penolakan wajib diisi.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        pembayaranService.tolakPembayaran(bayar);
+        muatDataTabel();
+        JOptionPane.showMessageDialog(
+                this,
+                "Pembayaran dari " + bayar.getNamaPenghuni()
+                        + " (Kamar " + bayar.getKamar() + ") telah DITOLAK.\n"
+                        + "Alasan: " + alasanTrimmed,
+                "Pembayaran Ditolak",
+                JOptionPane.WARNING_MESSAGE
+        );
+    }
     }//GEN-LAST:event_btnTolakActionPerformed
 
     /**

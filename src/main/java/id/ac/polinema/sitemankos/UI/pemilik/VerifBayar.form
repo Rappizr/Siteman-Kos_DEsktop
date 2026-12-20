@@ -29,8 +29,8 @@
                       <EmptySpace min="-2" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
-                              <Component id="lblRole" min="-2" pref="83" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="153" max="-2" attributes="0"/>
+                              <Component id="lblRole" min="-2" pref="145" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="91" max="-2" attributes="0"/>
                               <Component id="lblHeader" pref="212" max="32767" attributes="0"/>
                               <EmptySpace min="-2" pref="146" max="-2" attributes="0"/>
                               <Component id="kembaliButton" max="-2" attributes="0"/>
