@@ -45,6 +45,13 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
         if (penghuni != null) {
             lblRole.setText(" Penghuni - " + penghuni.getNama() + " ");
         }
+        // Filter realtime saat pilihan combo box berubah
+        cmbJenis.addActionListener(evt -> {
+        Object selected = cmbJenis.getSelectedItem();
+        if (selected != null) {
+            loadTabel(selected.toString().trim());
+        }
+    });
     }
     
     private void loadTabel(String filter) {
@@ -83,8 +90,6 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
         lblJudul = new javax.swing.JLabel();
         lblFilter = new javax.swing.JLabel();
         cmbJenis = new javax.swing.JComboBox<>();
-        TampilkanBtn = new javax.swing.JButton();
-        ResetBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblRiwayat = new javax.swing.JTable();
         lblTotal = new javax.swing.JLabel();
@@ -111,19 +116,10 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
 
         lblFilter.setText("Filter Jenis:");
 
-        cmbJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua", "Sewa Kamar", "Iuran", " " }));
-
-        TampilkanBtn.setText("Tampilkan");
-        TampilkanBtn.addActionListener(new java.awt.event.ActionListener() {
+        cmbJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua", "Sewa Kamar" }));
+        cmbJenis.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                TampilkanBtnActionPerformed(evt);
-            }
-        });
-
-        ResetBtn.setText("Reset");
-        ResetBtn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ResetBtnActionPerformed(evt);
+                cmbJenisActionPerformed(evt);
             }
         });
 
@@ -166,13 +162,8 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(cmbJenis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(HEader, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(TampilkanBtn)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(ResetBtn)))))
-                        .addGap(0, 207, Short.MAX_VALUE))
+                                .addComponent(HEader, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 216, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -199,14 +190,12 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblFilter)
-                            .addComponent(cmbJenis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(TampilkanBtn)
-                            .addComponent(ResetBtn))
+                            .addComponent(cmbJenis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(48, 48, 48)
                         .addComponent(lblTotal)))
-                .addContainerGap(10, Short.MAX_VALUE))
+                .addContainerGap(11, Short.MAX_VALUE))
         );
 
         pack();
@@ -217,18 +206,8 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_KembaliBtnActionPerformed
 
-    private void TampilkanBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TampilkanBtnActionPerformed
-        String filter = cmbJenis.getSelectedItem().toString();
-        loadTabel(filter);
-    }//GEN-LAST:event_TampilkanBtnActionPerformed
-
-    private void ResetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetBtnActionPerformed
-        cmbJenis.setSelectedIndex(0); // kembali ke "Semua"
-        loadTabel("Semua");
-    }//GEN-LAST:event_ResetBtnActionPerformed
-
     private void StrukBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StrukBtnActionPerformed
-        int baris = tblRiwayat.getSelectedRow();
+    int baris = tblRiwayat.getSelectedRow();
     if (baris == -1) {
         JOptionPane.showMessageDialog(
             this,
@@ -239,8 +218,38 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
         return;
     }
 
-    // Ambil objek sesuai baris yang diklik (Polymorphism pada cetakStruk())
+    // Ambil objek sesuai baris yang diklik
     id.ac.polinema.sitemankos.model.RiwayatPembayaran terpilih = listTampil.get(baris);
+
+    // Validasi status sebelum struk bisa dilihat / dicetak
+    String status = terpilih.getStatus() == null ? "" : terpilih.getStatus().trim().toUpperCase();
+    if (status.equals("PENDING") || status.equals("MENUNGGU VERIFIKASI")) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Struk belum bisa dicetak karena pembayaran masih menunggu verifikasi pemilik.",
+            "Belum Diverifikasi",
+            JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+    if (status.equals("DITOLAK")) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Struk tidak dapat dicetak karena pembayaran ini ditolak.",
+            "Pembayaran Ditolak",
+            JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+    if (!status.equals("DITERIMA") && !status.equals("LUNAS")) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Struk hanya bisa dicetak untuk pembayaran yang sudah diterima/lunas.",
+            "Info",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+        return;
+    }
 
     JTextArea areaStruk = new JTextArea(terpilih.cetakStruk());
     areaStruk.setEditable(false);
@@ -260,12 +269,16 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
 
     if (pilih == 0) {
         try {
-            areaStruk.print(); // buka dialog Print / Save as PDF bawaan OS
+            areaStruk.print();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Gagal mencetak struk: " + e.getMessage());
         }
     }
     }//GEN-LAST:event_StrukBtnActionPerformed
+
+    private void cmbJenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbJenisActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbJenisActionPerformed
 
     /**
      * @param args the command line arguments
@@ -305,9 +318,7 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel HEader;
     private javax.swing.JButton KembaliBtn;
-    private javax.swing.JButton ResetBtn;
     private javax.swing.JButton StrukBtn;
-    private javax.swing.JButton TampilkanBtn;
     private javax.swing.JComboBox<String> cmbJenis;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblFilter;
