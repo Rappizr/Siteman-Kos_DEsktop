@@ -169,6 +169,8 @@ public class DashboardPenghuni extends javax.swing.JFrame {
 
     private void btnRiwayatBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRiwayatBayarActionPerformed
         JOptionPane.showMessageDialog(this, "Membuka menu riwayat bayar");
+        new RiwayatPembayaran(this.penghuni.getId()).setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnRiwayatBayarActionPerformed
 
     private void btnPeraturanKosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeraturanKosActionPerformed

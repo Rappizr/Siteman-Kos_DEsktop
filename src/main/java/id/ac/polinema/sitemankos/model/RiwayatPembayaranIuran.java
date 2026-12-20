@@ -8,6 +8,20 @@ package id.ac.polinema.sitemankos.model;
  *
  * @author hp
  */
-public class RiwayatPembayaranIuran {
+public class RiwayatPembayaranIuran extends RiwayatPembayaran {
+    private String namaIuran;
     
+    public RiwayatPembayaranIuran(String idTransaksi, String tanggal, double nominal, String status, String namaIuran) {
+        super(idTransaksi, tanggal, nominal, status);
+        this.namaIuran = namaIuran;
+    }
+    
+    public String getNamaIuran() {
+        return namaIuran;
+    }
+
+    @Override
+    public String getJenis() {
+        return "Iuran " + namaIuran;
+    }
 }
