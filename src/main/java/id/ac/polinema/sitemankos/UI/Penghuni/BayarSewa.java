@@ -57,7 +57,7 @@ public class BayarSewa extends javax.swing.JFrame {
         lblNominal.setVisible(true);
         bayarField.setVisible(true);
 
-        jScrollPane1.setVisible(false);
+        instructionPane.setVisible(false);
 
         lblRekPemilik.setText("Transfer ke Rekening Pemilik");
         RekPemilikField.setText(this.infoRekening);
@@ -71,7 +71,7 @@ public class BayarSewa extends javax.swing.JFrame {
         lblNominal.setVisible(false);
         bayarField.setVisible(false);
 
-        jScrollPane1.setVisible(true);
+        instructionPane.setVisible(true);
 
         String formatHarga = "Rp " + String.format("%,d", this.hargaSewa).replace(',', '.');
         instructionArea.setText("Silakan berikan uang sewa sebesar " + formatHarga + " langsung ke pemilik kos.\n\n" 
@@ -145,7 +145,7 @@ public class BayarSewa extends javax.swing.JFrame {
         RekPemilikField = new javax.swing.JTextField();
         cancelButton = new javax.swing.JButton();
         sendButton = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        instructionPane = new javax.swing.JScrollPane();
         instructionArea = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -195,7 +195,7 @@ public class BayarSewa extends javax.swing.JFrame {
 
         instructionArea.setColumns(20);
         instructionArea.setRows(5);
-        jScrollPane1.setViewportView(instructionArea);
+        instructionPane.setViewportView(instructionArea);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -207,7 +207,7 @@ public class BayarSewa extends javax.swing.JFrame {
                     .addComponent(RekPemilikField, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblRekPemilik)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(buttonBack)
@@ -218,12 +218,12 @@ public class BayarSewa extends javax.swing.JFrame {
                         .addComponent(tunaiRadio, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(lblNominal)
                     .addComponent(bayarField, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(instructionPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(cancelButton)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(sendButton)))
-                .addContainerGap(165, Short.MAX_VALUE))
+                .addContainerGap(75, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -249,7 +249,7 @@ public class BayarSewa extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(bayarField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(instructionPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cancelButton)
@@ -318,7 +318,7 @@ public class BayarSewa extends javax.swing.JFrame {
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JButton cancelButton;
     private javax.swing.JTextArea instructionArea;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane instructionPane;
     private javax.swing.JLabel lblHeader;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblNominal;
