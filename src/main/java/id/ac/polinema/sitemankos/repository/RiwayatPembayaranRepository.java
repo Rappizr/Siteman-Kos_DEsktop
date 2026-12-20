@@ -19,37 +19,43 @@ import java.util.List;
 public class RiwayatPembayaranRepository implements RiwayatPembayaranDAO {
 
     @Override
-    public List<RiwayatPembayaran> getRiwayatByPenghuni(int penghuniId) {
-        List<RiwayatPembayaran> hasil = new ArrayList<>();
+public List<RiwayatPembayaran> getRiwayatByPenghuni(int penghuniId) {
+    List<RiwayatPembayaran> hasil = new ArrayList<>();
 
-        String sql = "SELECT id, id_transaksi, tanggal, jenis, nominal, status " +
-                     "FROM riwayat_pembayaran " +
-                     "WHERE penghuni_id = ? " +
-                     "ORDER BY tanggal DESC";
+    String sql = "SELECT pk.id, " +
+                 "       'TRX-' || pk.id AS id_transaksi, " +
+                 "       pk.tanggal, " +
+                 "       pk.jenis, " +
+                 "       pk.nominal, " +
+                 "       pk.status " +
+                 "FROM pembayaran_kos pk " +
+                 "JOIN penghuni p ON LOWER(pk.nama_penghuni) = LOWER(p.nama) " +
+                 "WHERE p.id = ? " +
+                 "ORDER BY pk.tanggal DESC, pk.id DESC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setInt(1, penghuniId);
-            ResultSet rs = ps.executeQuery();
+        ps.setInt(1, penghuniId);
+        ResultSet rs = ps.executeQuery();
 
-            while (rs.next()) {
-                String idTrx   = rs.getString("id_transaksi");
-                String tanggal = rs.getString("tanggal");
-                String jenis   = rs.getString("jenis");
-                double nominal = rs.getDouble("nominal");
-                String status  = rs.getString("status");
+        while (rs.next()) {
+            String idTrx   = rs.getString("id_transaksi");
+            String tanggal = rs.getString("tanggal");
+            String jenis   = rs.getString("jenis");
+            double nominal = rs.getDouble("nominal");
+            String status  = rs.getString("status");
 
-                if (jenis != null && jenis.toLowerCase().contains("sewa")) {
-                    hasil.add(new RiwayatPembayaranSewa(idTrx, tanggal, nominal, status));
-                } else {
-                    String namaIuran = jenis != null ? jenis : "Iuran";
-                    hasil.add(new RiwayatPembayaranIuran(idTrx, tanggal, nominal, status, namaIuran));
-                }
+            if (jenis != null && jenis.toLowerCase().contains("sewa")) {
+                hasil.add(new RiwayatPembayaranSewa(idTrx, tanggal, nominal, status));
+            } else {
+                String namaIuran = jenis != null ? jenis : "Iuran";
+                hasil.add(new RiwayatPembayaranIuran(idTrx, tanggal, nominal, status, namaIuran));
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
-        return hasil;
+    } catch (SQLException e) {
+        e.printStackTrace();
     }
+    return hasil;
+}
 }
