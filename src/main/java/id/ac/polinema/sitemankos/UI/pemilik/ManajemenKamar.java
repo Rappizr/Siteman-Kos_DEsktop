@@ -332,7 +332,7 @@ public class ManajemenKamar extends javax.swing.JFrame {
         }
 
         selected.setHargaBulanan(hargaBaru);
-        KamarRepository.getInstance().ubah(selected);
+        KamarRepository.getInstance().editKamar(selected);
         tampilkanDataKeTabel();
         tambahLogAktivitas("Ubah harga kamar " + selected.getNomorKamar() + " -> Rp " + String.format("%,.0f", hargaBaru));
     }//GEN-LAST:event_ubahHargaButtonActionPerformed

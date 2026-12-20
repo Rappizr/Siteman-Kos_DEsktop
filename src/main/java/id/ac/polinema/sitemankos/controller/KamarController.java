@@ -25,11 +25,11 @@ public class KamarController {
     }
 
     public List<Kamar> ambilSemuaKamar() {
-        return repository.ambilSemua();
+        return repository.getSemuaKamar();
     }
 
     public List<Kamar> ambilKamarKosong() {
-        return repository.ambilKamarKosong();
+        return repository.getSemuaKamarKosong();
     }
 
     /**
@@ -38,7 +38,7 @@ public class KamarController {
     public void tambahKamarStandar(String nomorKamar, double harga) {
         validasiNomorUnik(nomorKamar);
         Kamar kamar = new KamarStandar(0, nomorKamar, harga);
-        repository.tambah(kamar);
+        repository.addKamar(kamar);
     }
 
     /**
@@ -47,7 +47,7 @@ public class KamarController {
     public void tambahKamarVIP(String nomorKamar, double harga) {
         validasiNomorUnik(nomorKamar);
         Kamar kamar = new KamarVIP(0, nomorKamar, harga);
-        repository.tambah(kamar);
+        repository.addKamar(kamar);
     }
 
     /**
@@ -70,18 +70,18 @@ public class KamarController {
     }
 
     public void hapusKamar(int id) {
-        Kamar kamar = repository.ambilById(id);
+        Kamar kamar = repository.getKamarById(id);
         if (kamar == null) {
             throw new IllegalArgumentException("Kamar dengan ID " + id + " tidak ditemukan");
         }
         if (!kamar.isKosong()) {
             throw new IllegalStateException("Tidak dapat menghapus kamar yang masih terisi penghuni");
         }
-        repository.hapus(id);
+        repository.deleteKamar(id);
     }
 
     public void setPenghuniKeKamar(String nomorKamar) {
-        Kamar kamar = repository.ambilByNomor(nomorKamar);
+        Kamar kamar = repository.getKamarByNomor(nomorKamar);
         if (kamar == null) {
             throw new IllegalArgumentException("Kamar " + nomorKamar + " tidak ditemukan");
         }
@@ -89,14 +89,14 @@ public class KamarController {
             throw new IllegalStateException("Kamar " + nomorKamar + " sudah terisi");
         }
         kamar.setStatus(StatusKamar.TERISI);
-        repository.ubah(kamar);
+        repository.editKamar(kamar);
     }
 
     public void kosongkanKamar(String nomorKamar) {
-        Kamar kamar = repository.ambilByNomor(nomorKamar);
+        Kamar kamar = repository.getKamarByNomor(nomorKamar);
         if (kamar != null) {
             kamar.setStatus(StatusKamar.KOSONG);
-            repository.ubah(kamar);
+            repository.editKamar(kamar);
         }
     }
 
@@ -104,7 +104,7 @@ public class KamarController {
         if (nomorKamar == null || nomorKamar.trim().isEmpty()) {
             throw new IllegalArgumentException("Nomor kamar tidak boleh kosong");
         }
-        if (repository.ambilByNomor(nomorKamar) != null) {
+        if (repository.getKamarByNomor(nomorKamar) != null) {
             throw new IllegalArgumentException("Nomor kamar \"" + nomorKamar.trim().toUpperCase() + "\" sudah terdaftar");
         }
     }

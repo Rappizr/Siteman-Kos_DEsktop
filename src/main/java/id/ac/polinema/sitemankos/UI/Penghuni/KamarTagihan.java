@@ -116,6 +116,11 @@ public class KamarTagihan extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblTagihan);
 
         btnBayar.setText("Bayar Sekarang");
+        btnBayar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBayarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -127,16 +132,18 @@ public class KamarTagihan extends javax.swing.JFrame {
                     .addComponent(btnBayar)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addComponent(jLabel1)
-                        .addComponent(btnBack)
                         .addComponent(lblNomorKamar)
                         .addComponent(lblStatusKamar)
                         .addComponent(lblJudul)
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(18, 18, 18)
-                            .addComponent(lblHeader))
                         .addComponent(lblHargaBulanan)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(35, 35, 35)
+                                .addComponent(lblHeader)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnBack))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(26, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -145,10 +152,9 @@ public class KamarTagihan extends javax.swing.JFrame {
                 .addGap(28, 28, 28)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblRole)
-                    .addComponent(lblHeader))
-                .addGap(18, 18, 18)
-                .addComponent(btnBack)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(lblHeader)
+                    .addComponent(btnBack))
+                .addGap(51, 51, 51)
                 .addComponent(lblJudul)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblNomorKamar)
@@ -172,6 +178,10 @@ public class KamarTagihan extends javax.swing.JFrame {
         // TODO add your handling code here:
         kembaliKeDashboard();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBayarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBayarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -231,46 +241,38 @@ public class KamarTagihan extends javax.swing.JFrame {
         this.dispose();
     }
 
-    private void ajukanPembayaranSewa() {
+private void ajukanPembayaranSewa() {
         if (penghuni == null || penghuni.getNoKamar() == null) {
             JOptionPane.showMessageDialog(this, "Data penghuni/kamar tidak ditemukan.");
             return;
         }
 
-        try {
-            Object[] info = controller.ambilInfoRekeningDanHarga(penghuni.getNoKamar());
-            if (info == null) {
-                JOptionPane.showMessageDialog(this, "Data harga kamar belum diatur.");
-                return;
-            }
-
-            long nominal = (Long) info[0];
-            String infoRekening = info[1] + " - " + info[2] + " (a.n. " + info[3] + ")";
-            NumberFormat nf = NumberFormat.getInstance(Locale.US);
-
-            int konfirmasi = JOptionPane.showConfirmDialog(
-                this,
-                "Konfirmasi Pembayaran Sewa Bulanan\n\n"
-                + "Kamar     : " + penghuni.getNoKamar() + "\n"
-                + "Nominal   : Rp " + nf.format(nominal) + "\n"
-                + "Transfer  : " + infoRekening + "\n\n"
-                + "Kirim pengajuan pembayaran sekarang?",
-                "Bayar Sewa Bulanan",
-                JOptionPane.YES_NO_OPTION
-            );
-
-            if (konfirmasi == JOptionPane.YES_OPTION) {
-                controller.kirimPengajuanBayar(penghuni.getNama(), penghuni.getNoKamar(), nominal);
-                JOptionPane.showMessageDialog(this,
-                    "Pengajuan pembayaran berhasil dikirim! Status: PENDING (menunggu verifikasi pemilik).");
-                muatDataKamarDanTagihan();
-            }
-            } catch (SQLException e) {
+        int selectedRow = tblTagihan.getSelectedRow();
+        if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this,
-                "Gagal memproses pembayaran:\n" + e.getMessage(),
-                "Error Database", JOptionPane.ERROR_MESSAGE);
+                "Silakan pilih tagihan di tabel terlebih dahulu!",
+                "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String status = String.valueOf(tblTagihan.getValueAt(selectedRow, 3));
+        if (status.equalsIgnoreCase("Lunas")) {
+            JOptionPane.showMessageDialog(this,
+                "Tagihan ini sudah lunas.",
+                "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        if (status.equalsIgnoreCase("Menunggu Verifikasi")) {
+            JOptionPane.showMessageDialog(this,
+                "Tagihan ini sedang menunggu verifikasi pemilik.",
+                "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        // Langsung redirect ke menu Bayar Sewa tanpa pop-up konfirmasi
+        new BayarSewa(this.penghuni).setVisible(true);
+        this.dispose();
     }
-}
 
     private void muatDataKamarDanTagihan() {
         String noKamar = penghuni.getNoKamar();
@@ -304,16 +306,54 @@ public class KamarTagihan extends javax.swing.JFrame {
                 }
             };
 
-            List<Object[]> daftar = controller.ambilDaftarTagihan(noKamar);
+          List<Object[]> daftar = controller.ambilDaftarTagihan(noKamar);
+            boolean adaPending = false;
+            boolean adaBelumBayar = false;
+
             for (Object[] row : daftar) {
+                String statusDb = String.valueOf(row[3]).toUpperCase();
+                String statusTampil;
+                switch (statusDb) {
+                    case "DITERIMA":
+                    case "LUNAS":
+                        statusTampil = "Lunas";
+                        break;
+                    case "PENDING":
+                        statusTampil = "Menunggu Verifikasi";
+                        adaPending = true;
+                        break;
+                    case "DITOLAK":
+                        statusTampil = "Ditolak";
+                        adaBelumBayar = true;
+                        break;
+                    case "BELUM_BAYAR":
+                        statusTampil = "Belum Dibayar";
+                        adaBelumBayar = true;
+                        break;
+                    default:
+                        statusTampil = String.valueOf(row[3]);
+                }
+
                 model.addRow(new Object[]{
                     row[0],
                     row[1],
                     "Rp " + nf.format((Long) row[2]),
-                    row[3]
+                    statusTampil
                 });
             }
             tblTagihan.setModel(model);
+
+            // Atur kondisi tombol Bayar Sekarang
+            if (adaPending) {
+                btnBayar.setEnabled(false);
+                btnBayar.setText("Menunggu Verifikasi");
+            } else if (!adaBelumBayar) {
+                btnBayar.setEnabled(false);
+                btnBayar.setText("Tidak Ada Tagihan");
+            } else {
+                btnBayar.setEnabled(true);
+                btnBayar.setText("Bayar Sekarang");
+            }
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,

@@ -225,7 +225,7 @@ public class FormTambahKamar extends javax.swing.JFrame {
                         .findFirst().orElse(null);
                 if (baru != null) {
                     baru.setStatus(StatusKamar.MAINTENANCE);
-                    id.ac.polinema.sitemankos.repository.KamarRepository.getInstance().ubah(baru);
+                    id.ac.polinema.sitemankos.repository.KamarRepository.getInstance().editKamar(baru);
                 }
             }
             resultLabel.setText("Tersimpan: " + nomor.toUpperCase() + " (" + tipe + ")"

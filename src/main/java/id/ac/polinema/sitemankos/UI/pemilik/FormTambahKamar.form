@@ -68,6 +68,7 @@
       </Properties>
     </Component>
     <Container class="javax.swing.JPanel" name="formPanel">
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
         <Property name="columns" type="int" value="2"/>
         <Property name="horizontalGap" type="int" value="6"/>
@@ -91,6 +92,7 @@
           </Properties>
         </Component>
         <Container class="javax.swing.JPanel" name="tipePanel">
+
           <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
             <Property name="alignment" type="int" value="0"/>
             <Property name="horizontalGap" type="int" value="8"/>
@@ -146,6 +148,8 @@
           <AuxValues>
             <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
           </AuxValues>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
             <Component class="javax.swing.JTextArea" name="catatanArea">
               <Properties>
@@ -163,6 +167,7 @@
       </Properties>
     </Component>
     <Container class="javax.swing.JPanel" name="buttonsPanel">
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
         <Property name="columns" type="int" value="2"/>
         <Property name="horizontalGap" type="int" value="8"/>
@@ -181,9 +186,6 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Cancel"/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionEvent" parameters="java.awt.event.ActionEvent" handler="cancelButtonActionPerformed"/>
-          </Events>
         </Component>
       </SubComponents>
     </Container>
