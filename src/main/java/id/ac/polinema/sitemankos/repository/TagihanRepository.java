@@ -53,6 +53,62 @@ public Object[] getDetailKamar(String noKamar) throws SQLException {
         }
         return list;
     }
+    
+    public void buatTagihanAwal(String namaPenghuni, String noKamar) throws SQLException {
+        String sqlHarga = "SELECT harga_bulanan FROM kamar WHERE LOWER(nomor_kamar) = LOWER(?) LIMIT 1";
+        String sqlInsert = "INSERT INTO pembayaran_kos (nama_penghuni, kamar, jenis, nominal, tanggal, status) "
+                         + "VALUES (?, ?, 'Sewa Bulanan', ?, CURRENT_DATE, 'BELUM_BAYAR')";
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            long nominal = 0;
+            try (PreparedStatement psHarga = conn.prepareStatement(sqlHarga)) {
+                psHarga.setString(1, noKamar.trim());
+                try (ResultSet rs = psHarga.executeQuery()) {
+                    if (rs.next()) {
+                        nominal = (long) rs.getDouble("harga_bulanan");
+                    }
+                }
+            }
+
+            if (nominal > 0) {
+                try (PreparedStatement psInsert = conn.prepareStatement(sqlInsert)) {
+                    psInsert.setString(1, namaPenghuni);
+                    psInsert.setString(2, noKamar.trim());
+                    psInsert.setLong(3, nominal);
+                    psInsert.executeUpdate();
+                }
+            }
+        }
+    }
+    
+    public void buatTagihanBulanDepan(String namaPenghuni, String noKamar, long nominal) throws SQLException {
+        String sqlCek = "SELECT COUNT(*) FROM pembayaran_kos "
+                      + "WHERE LOWER(kamar) = LOWER(?) "
+                      + "AND jenis = 'Sewa Bulanan' "
+                      + "AND UPPER(status) IN ('BELUM_BAYAR', 'PENDING', 'DITOLAK')";
+
+        String sqlInsert = "INSERT INTO pembayaran_kos (nama_penghuni, kamar, jenis, nominal, tanggal, status) "
+                         + "VALUES (?, ?, 'Sewa Bulanan', ?, CURRENT_DATE + INTERVAL '1 month', 'BELUM_BAYAR')";
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            // Cek dulu supaya tidak dobel jika tagihan berikutnya sudah ada
+            try (PreparedStatement psCek = conn.prepareStatement(sqlCek)) {
+                psCek.setString(1, noKamar.trim());
+                try (ResultSet rs = psCek.executeQuery()) {
+                    if (rs.next() && rs.getInt(1) > 0) {
+                        return;
+                    }
+                }
+            }
+
+            try (PreparedStatement psInsert = conn.prepareStatement(sqlInsert)) {
+                psInsert.setString(1, namaPenghuni);
+                psInsert.setString(2, noKamar.trim());
+                psInsert.setLong(3, nominal);
+                psInsert.executeUpdate();
+            }
+        }
+    }
 
     public Object[] getInfoPembayaran(String noKamar) throws SQLException {
         String sql = "SELECT k.harga_bulanan, p.nama_bank, p.no_rekening, p.nama AS nama_pemilik "
