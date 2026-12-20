@@ -35,17 +35,10 @@
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Component id="cmbJenis" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="HEader" min="-2" pref="160" max="-2" attributes="0"/>
-                                  <Group type="102" attributes="0">
-                                      <Component id="TampilkanBtn" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      <Component id="ResetBtn" min="-2" max="-2" attributes="0"/>
-                                  </Group>
-                              </Group>
+                              <Component id="HEader" min="-2" pref="160" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <EmptySpace min="0" pref="207" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="208" max="32767" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="lblTotal" min="-2" pref="177" max="-2" attributes="0"/>
@@ -80,8 +73,6 @@
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="lblFilter" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="cmbJenis" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="TampilkanBtn" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="ResetBtn" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="jScrollPane1" min="-2" pref="233" max="-2" attributes="0"/>
@@ -89,7 +80,7 @@
                       <Component id="lblTotal" min="-2" max="-2" attributes="0"/>
                   </Group>
               </Group>
-              <EmptySpace pref="10" max="32767" attributes="0"/>
+              <EmptySpace pref="11" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -140,33 +131,18 @@
     <Component class="javax.swing.JComboBox" name="cmbJenis">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="4">
+          <StringArray count="2">
             <StringItem index="0" value="Semua"/>
-            <StringItem index="1" value="Sewa Kamar"/>
-            <StringItem index="2" value="Iuran"/>
-            <StringItem index="3" value=" "/>
+            <StringItem index="1" value="Sewa Bulanan"/>
           </StringArray>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbJenisActionPerformed"/>
+      </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>
-    </Component>
-    <Component class="javax.swing.JButton" name="TampilkanBtn">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Tampilkan"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="TampilkanBtnActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JButton" name="ResetBtn">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Reset"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ResetBtnActionPerformed"/>
-      </Events>
     </Component>
     <Container class="javax.swing.JScrollPane" name="jScrollPane1">
       <AuxValues>
