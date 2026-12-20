@@ -18,7 +18,7 @@ public class TextWrap extends javax.swing.JTextArea implements javax.swing.table
 
             setText(value == null ? "" : value.toString());
             setFont(table.getFont());
-            setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 6, 4, 6));
+            setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
             int lebarKolom = table.getColumnModel().getColumn(column).getWidth();
             setSize(lebarKolom, Short.MAX_VALUE);
 

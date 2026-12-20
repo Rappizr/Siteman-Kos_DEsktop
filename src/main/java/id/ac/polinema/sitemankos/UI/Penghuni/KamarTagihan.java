@@ -12,12 +12,13 @@ import java.util.List;
 import java.util.Locale;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author mukha
  */
 public class KamarTagihan extends javax.swing.JFrame {
-    
+
     private Penghuni penghuni;
     private final TagihanController controller = new TagihanController();
 
@@ -31,9 +32,15 @@ public class KamarTagihan extends javax.swing.JFrame {
         btnBack.setFocusPainted(false);
         btnBayar.setFocusPainted(false);
         btnBayar.addActionListener(evt -> ajukanPembayaranSewa());
+
+        tblTagihan.getSelectionModel().addListSelectionListener(evt -> {
+            if (!evt.getValueIsAdjusting()) {
+                updateStatusTombolBayar();
+            }
+        });
     }
 
-    public KamarTagihan(Penghuni penghuni){
+    public KamarTagihan(Penghuni penghuni) {
         this();
         this.penghuni = penghuni;
         if (penghuni != null) {
@@ -41,6 +48,7 @@ public class KamarTagihan extends javax.swing.JFrame {
             muatDataKamarDanTagihan();
         }
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -233,7 +241,7 @@ public class KamarTagihan extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     private void kembaliKeDashboard() {
-       if (this.penghuni != null) {
+        if (this.penghuni != null) {
             new DashboardPenghuni(this.penghuni).setVisible(true);
         } else {
             new DashboardPenghuni().setVisible(true);
@@ -241,7 +249,28 @@ public class KamarTagihan extends javax.swing.JFrame {
         this.dispose();
     }
 
-private void ajukanPembayaranSewa() {
+    private void updateStatusTombolBayar() {
+        int row = tblTagihan.getSelectedRow();
+        if (row < 0) {
+            btnBayar.setEnabled(false);
+            btnBayar.setText("Bayar Sekarang");
+            return;
+        }
+
+        String status = String.valueOf(tblTagihan.getValueAt(row, 3));
+        if ("Belum Dibayar".equalsIgnoreCase(status) || "Ditolak".equalsIgnoreCase(status)) {
+            btnBayar.setEnabled(true);
+            btnBayar.setText("Bayar Sekarang");
+        } else if ("Menunggu Verifikasi".equalsIgnoreCase(status)) {
+            btnBayar.setEnabled(false);
+            btnBayar.setText("Menunggu Verifikasi");
+        } else {
+            btnBayar.setEnabled(false);
+            btnBayar.setText("Tidak Ada Pembayaran");
+        }
+    }
+
+    private void ajukanPembayaranSewa() {
         if (penghuni == null || penghuni.getNoKamar() == null) {
             JOptionPane.showMessageDialog(this, "Data penghuni/kamar tidak ditemukan.");
             return;
@@ -250,22 +279,22 @@ private void ajukanPembayaranSewa() {
         int selectedRow = tblTagihan.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this,
-                "Silakan pilih tagihan di tabel terlebih dahulu!",
-                "Peringatan", JOptionPane.WARNING_MESSAGE);
+                    "Silakan pilih tagihan di tabel terlebih dahulu!",
+                    "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         String status = String.valueOf(tblTagihan.getValueAt(selectedRow, 3));
         if (status.equalsIgnoreCase("Lunas")) {
             JOptionPane.showMessageDialog(this,
-                "Tagihan ini sudah lunas.",
-                "Info", JOptionPane.INFORMATION_MESSAGE);
+                    "Tagihan ini sudah lunas.",
+                    "Info", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
         if (status.equalsIgnoreCase("Menunggu Verifikasi")) {
             JOptionPane.showMessageDialog(this,
-                "Tagihan ini sedang menunggu verifikasi pemilik.",
-                "Info", JOptionPane.INFORMATION_MESSAGE);
+                    "Tagihan ini sedang menunggu verifikasi pemilik.",
+                    "Info", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
 
@@ -298,7 +327,7 @@ private void ajukanPembayaranSewa() {
             }
 
             DefaultTableModel model = new DefaultTableModel(
-                new Object[]{"Tanggal", "Tagihan", "Nominal", "Status"}, 0
+                    new Object[]{"Tanggal", "Tagihan", "Nominal", "Status"}, 0
             ) {
                 @Override
                 public boolean isCellEditable(int row, int column) {
@@ -306,59 +335,44 @@ private void ajukanPembayaranSewa() {
                 }
             };
 
-          List<Object[]> daftar = controller.ambilDaftarTagihan(noKamar);
-            boolean adaPending = false;
-            boolean adaBelumBayar = false;
-
+            List<Object[]> daftar = controller.ambilDaftarTagihan(noKamar);
             for (Object[] row : daftar) {
                 String statusDb = String.valueOf(row[3]).toUpperCase();
                 String statusTampil;
                 switch (statusDb) {
-                    case "DITERIMA":
-                    case "LUNAS":
-                        statusTampil = "Lunas";
-                        break;
                     case "PENDING":
                         statusTampil = "Menunggu Verifikasi";
-                        adaPending = true;
                         break;
                     case "DITOLAK":
                         statusTampil = "Ditolak";
-                        adaBelumBayar = true;
                         break;
                     case "BELUM_BAYAR":
                         statusTampil = "Belum Dibayar";
-                        adaBelumBayar = true;
                         break;
                     default:
                         statusTampil = String.valueOf(row[3]);
                 }
 
-                model.addRow(new Object[]{
-                    row[0],
-                    row[1],
-                    "Rp " + nf.format((Long) row[2]),
-                    statusTampil
+                model.addRow(new Object[]{row[0], row[1], "Rp " +
+                        nf.format((Long) row[2]), statusTampil
                 });
             }
             tblTagihan.setModel(model);
 
-            // Atur kondisi tombol Bayar Sekarang
-            if (adaPending) {
+            if (model.getRowCount() == 0) {
+                model.addRow(new Object[]{"-", "Tidak ada pembayaran", "-", "-"});
+                tblTagihan.setEnabled(false);
                 btnBayar.setEnabled(false);
-                btnBayar.setText("Menunggu Verifikasi");
-            } else if (!adaBelumBayar) {
-                btnBayar.setEnabled(false);
-                btnBayar.setText("Tidak Ada Tagihan");
+                btnBayar.setText("Tidak Ada Pembayaran");
             } else {
-                btnBayar.setEnabled(true);
-                btnBayar.setText("Bayar Sekarang");
+                tblTagihan.setEnabled(true);
+                updateStatusTombolBayar();
             }
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,
-                "Gagal memuat data kamar & tagihan:\n" + e.getMessage(),
-                "Error Database", JOptionPane.ERROR_MESSAGE);
+                    "Gagal memuat data kamar & tagihan:\n" + e.getMessage(),
+                    "Error Database", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

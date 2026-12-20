@@ -34,6 +34,7 @@ public Object[] getDetailKamar(String noKamar) throws SQLException {
         String sql = "SELECT tanggal, jenis, nominal, status "
                    + "FROM pembayaran_kos "
                    + "WHERE LOWER(kamar) = LOWER(?) AND jenis = 'Sewa Bulanan' "
+                   + "AND UPPER(status) NOT IN ('DITERIMA', 'LUNAS') "
                    + "ORDER BY tanggal DESC";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {

@@ -54,6 +54,6 @@ public class BayarSewaController {
         );
 
         boolean sukses = repository.simpanPembayaran(data);
-        return sukses ? "OK" : "Gagal menyimpan pembayaran.";
+        return sukses ? "OK" : "Tidak ada tagihan yang harus dibayar.";
     }
 }
