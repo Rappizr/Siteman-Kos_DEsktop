@@ -293,18 +293,39 @@ public class VerifBayar extends javax.swing.JFrame {
     }//GEN-LAST:event_filterButtonActionPerformed
 
     private void btnTerimaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTerimaActionPerformed
-        PembayaranKos bayar = getPembayaranTerpilih();
-    if (bayar != null) {
-        pembayaranService.terimaPembayaran(bayar);
-        muatDataTabel();
-        JOptionPane.showMessageDialog(
-                this,
-                "Pembayaran dari " + bayar.getNamaPenghuni()
-                        + " (Kamar " + bayar.getKamar() + ") telah DITERIMA.",
-                "Pembayaran Diterima",
-                JOptionPane.INFORMATION_MESSAGE
-        );
-    }
+     PembayaranKos bayar = getPembayaranTerpilih();
+        if (bayar != null) {
+            pembayaranService.terimaPembayaran(bayar);
+
+            // Otomatis buat tagihan Sewa Bulanan untuk bulan depan (BELUM_BAYAR)
+            if ("Sewa Bulanan".equalsIgnoreCase(bayar.getJenis())) {
+                try {
+                    new id.ac.polinema.sitemankos.repository.TagihanRepository()
+                        .buatTagihanBulanDepan(
+                            bayar.getNamaPenghuni(),
+                            bayar.getKamar(),
+                            bayar.getNominal()
+                        );
+                } catch (java.sql.SQLException e) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Pembayaran diterima, tapi gagal membuat tagihan bulan depan:\n" + e.getMessage(),
+                            "Peringatan",
+                            JOptionPane.WARNING_MESSAGE
+                    );
+                }
+            }
+
+            muatDataTabel();
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pembayaran dari " + bayar.getNamaPenghuni()
+                            + " (Kamar " + bayar.getKamar() + ") telah DITERIMA.\n"
+                            + "Tagihan bulan depan telah dibuat otomatis.",
+                    "Pembayaran Diterima",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
     }//GEN-LAST:event_btnTerimaActionPerformed
 
     private void btnTolakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTolakActionPerformed
