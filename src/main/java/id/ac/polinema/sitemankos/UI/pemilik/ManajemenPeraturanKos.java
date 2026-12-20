@@ -6,6 +6,7 @@ package id.ac.polinema.sitemankos.UI.pemilik;
 
 import id.ac.polinema.sitemankos.util.TextWrap;
 import id.ac.polinema.sitemankos.controller.PeraturanController;
+import id.ac.polinema.sitemankos.model.Pemilik;
 import id.ac.polinema.sitemankos.model.PeraturanKos;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -20,10 +21,15 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
     private final PeraturanController controller = new PeraturanController();
     private DefaultTableModel modelTabel;
     private List<PeraturanKos> daftarData;
+    private Pemilik pemilik;
     
     public ManajemenPeraturanKos() {
+        this(null);
+    }
+    
+    public ManajemenPeraturanKos(Pemilik pemilik) {
+        this.pemilik = pemilik;
         initComponents();
-        setLocationRelativeTo(null);
         siapkanTabel();
         tampilkanDataKeTabel();
         configureSelectionListener();
@@ -67,6 +73,9 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
         setTitle("SITEMAN-KOS - Manajemen Peraturan");
         setResizable(false);
         setLocationRelativeTo(null);
+        if (pemilik != null) {
+            lblRole.setText("Pemilik: " + pemilik.getNama());
+        }
         editButton.setEnabled(false);
         hapusButton.setEnabled(false);
     }
@@ -167,19 +176,23 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(buttonBack)
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 537, Short.MAX_VALUE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(buttonBack)
-                            .addComponent(buttonAddTatib)
-                            .addComponent(lblMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 268, Short.MAX_VALUE)))
-                .addContainerGap())
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(buttonAddTatib)
+                                    .addComponent(lblMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addContainerGap())))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -190,7 +203,7 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
                     .addComponent(lblHeader))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(buttonBack)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(4, 4, 4)
                 .addComponent(lblMenu)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(buttonAddTatib)
@@ -303,8 +316,8 @@ public class ManajemenPeraturanKos extends javax.swing.JFrame {
 
     private void buttonBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonBackActionPerformed
         // TODO add your handling code here:
-        new DashboardPemilik().setVisible(true);
-        this.dispose();
+        new DashboardPemilik(this.pemilik).setVisible(true);
+        dispose();
     }//GEN-LAST:event_buttonBackActionPerformed
 
     /**
