@@ -10,8 +10,8 @@ import java.util.List;
 
 public class TagihanRepository {
 
-    public Object[] getDetailKamar(String noKamar) throws SQLException {
-        String sql = "SELECT nomor_kamar, tipe, status, harga_bulanan "
+public Object[] getDetailKamar(String noKamar) throws SQLException {
+        String sql = "SELECT nomor_kamar, status, harga_bulanan "
                    + "FROM kamar WHERE LOWER(nomor_kamar) = LOWER(?) LIMIT 1";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -20,7 +20,6 @@ public class TagihanRepository {
                 if (rs.next()) {
                     return new Object[]{
                         rs.getString("nomor_kamar"),
-                        rs.getString("tipe"),
                         rs.getString("status"),
                         rs.getDouble("harga_bulanan")
                     };
@@ -74,14 +73,15 @@ public class TagihanRepository {
         return null;
     }
 
-    public void ajukanPembayaran(String namaPenghuni, String noKamar, long nominal) throws SQLException {
-        String sql = "INSERT INTO pembayaran_kos (nama_penghuni, kamar, jenis, nominal, tanggal, status) "
-                   + "VALUES (?, ?, 'Sewa Bulanan', ?, CURRENT_DATE, 'PENDING')";
+public void ajukanPembayaran(String namaPenghuni, String noKamar, long nominal) throws SQLException {
+        String sql = "UPDATE pembayaran_kos "
+                   + "SET status = 'PENDING', tanggal = CURRENT_DATE "
+                   + "WHERE LOWER(kamar) = LOWER(?) "
+                   + "AND jenis = 'Sewa Bulanan' "
+                   + "AND status IN ('BELUM_BAYAR', 'DITOLAK')";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, namaPenghuni);
-            ps.setString(2, noKamar);
-            ps.setLong(3, nominal);
+            ps.setString(1, noKamar.trim());
             ps.executeUpdate();
         }
     }

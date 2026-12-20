@@ -288,9 +288,9 @@ private void ajukanPembayaranSewa() {
         try {
             Object[] detailKamar = controller.ambilDetailKamar(noKamar);
             if (detailKamar != null) {
-                lblNomorKamar.setText("Nomor Kamar  : " + detailKamar[0] + " (" + detailKamar[1] + ")");
-                lblStatusKamar.setText("Status Kamar   : " + detailKamar[2]);
-                lblHargaBulanan.setText("Harga Bulanan : Rp " + nf.format((Double) detailKamar[3]));
+                lblNomorKamar.setText("Nomor Kamar  : " + detailKamar[0]);
+                lblStatusKamar.setText("Status Kamar   : " + detailKamar[1]);
+                lblHargaBulanan.setText("Harga Bulanan : Rp " + nf.format((Double) detailKamar[2]));
             } else {
                 lblNomorKamar.setText("Nomor Kamar  : " + noKamar);
                 lblStatusKamar.setText("Status Kamar   : Tidak ditemukan");
