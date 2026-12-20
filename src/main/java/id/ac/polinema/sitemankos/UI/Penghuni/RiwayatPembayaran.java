@@ -4,6 +4,7 @@
  */
 package id.ac.polinema.sitemankos.UI.Penghuni;
 import id.ac.polinema.sitemankos.controller.RiwayatPembayaranController;
+import id.ac.polinema.sitemankos.model.Penghuni;
 import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,15 +21,30 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
     private final RiwayatPembayaranController controller = new RiwayatPembayaranController();
     private List<id.ac.polinema.sitemankos.model.RiwayatPembayaran> listTampil = new ArrayList<>();
     private int penghuniIdLogin;
+    private Penghuni penghuni;
+    
 
+    public RiwayatPembayaran() {
+        this(null);
+    }
+    
     // Constructor dengan ID penghuni yang sedang login
-    public RiwayatPembayaran(int penghuniIdLogin) {
+    public RiwayatPembayaran(Penghuni penghuni) {
+        this.penghuni = penghuni;
+        this.penghuniIdLogin = (penghuni != null) ? penghuni.getId() : 1;
         initComponents();
-        setLocationRelativeTo(null); // agar muncul di tengah layar
-        this.penghuniIdLogin = penghuniIdLogin;
+        configureWindow();
         loadTabel("Semua");
+    }
+    
+    private void configureWindow() {
+        setTitle("SITEMAN-KOS - Riwayat Pembayaran");
         setResizable(true);
-        setLocationRelativeTo(null); // otomatis di tengah layar
+        setLocationRelativeTo(null);
+
+        if (penghuni != null) {
+            lblRole.setText(" Penghuni - " + penghuni.getNama() + " ");
+        }
     }
     
     private void loadTabel(String filter) {
@@ -50,11 +66,6 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
     double total = controller.hitungTotalLunas(listTampil);
     lblTotal.setText("Total: Rp " + String.format("%,.0f", total));
 }
-
-// Constructor kosong (aman kalau NetBeans memanggil main() untuk tes cepat)
-    public RiwayatPembayaran() {
-        this(1); // ganti angka 1 dengan ID penghuni uji coba yang ada di DB kamu
-    }
     
 
     /**
@@ -149,25 +160,27 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
                     .addComponent(jScrollPane1)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(KembaliBtn)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblRole)
-                                .addGap(53, 53, 53)
-                                .addComponent(HEader, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(lblJudul)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lblFilter)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(cmbJenis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(TampilkanBtn)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(ResetBtn)))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(HEader, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(TampilkanBtn)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(ResetBtn)))))
                         .addGap(0, 207, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(StrukBtn)))
+                        .addComponent(StrukBtn))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblRole)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(KembaliBtn)))
                 .addGap(15, 15, 15))
         );
         layout.setVerticalGroup(
@@ -179,10 +192,9 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblRole)
-                            .addComponent(HEader))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(KembaliBtn)
-                        .addGap(18, 18, 18)
+                            .addComponent(HEader)
+                            .addComponent(KembaliBtn))
+                        .addGap(51, 51, 51)
                         .addComponent(lblJudul)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -201,6 +213,7 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void KembaliBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KembaliBtnActionPerformed
+        new DashboardPenghuni(this.penghuni).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_KembaliBtnActionPerformed
 

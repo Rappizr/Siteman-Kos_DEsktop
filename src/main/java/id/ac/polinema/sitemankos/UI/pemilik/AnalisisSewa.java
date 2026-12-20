@@ -4,8 +4,6 @@
  */
 package id.ac.polinema.sitemankos.UI.pemilik;
 
-import id.ac.polinema.sitemankos.model.RekapSewa;
-import id.ac.polinema.sitemankos.model.RiwayatSewa;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -13,9 +11,11 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import id.ac.polinema.sitemankos.dao.AnalisisSewaDAO;
+import id.ac.polinema.sitemankos.model.Pemilik;
 import id.ac.polinema.sitemankos.model.RekapSewa;
 import id.ac.polinema.sitemankos.model.RiwayatSewa;
 import id.ac.polinema.sitemankos.repository.AnalisisSewaRepository;
+import javax.swing.JFrame;
 
 /**
  *
@@ -27,12 +27,27 @@ public class AnalisisSewa extends javax.swing.JFrame {
     private final AnalisisSewaRepository analisisSewaRepo = new AnalisisSewaDAO();
     private DefaultTableModel tableModel;
     private LocalDate tanggalAktif = null;
+    private Pemilik pemilik;
     
     public AnalisisSewa() {
+        this(null);
+    }
+    
+    public AnalisisSewa(Pemilik pemilik) {
+        this.pemilik = pemilik;
         initComponents();
+        configureWindow();
         initTableData();
     }
     
+    private void configureWindow() {
+        setTitle("SITEMAN-KOS | Analisis Sewa");
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+        if (pemilik != null) {
+            lblRole.setText("Pemilik: " + pemilik.getNama());
+        }
+    }
     
     private void initTableData() {
         tableModel = new DefaultTableModel(
@@ -112,7 +127,7 @@ public class AnalisisSewa extends javax.swing.JFrame {
         });
 
         lblMenu.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblMenu.setText("Analisi Sewa");
+        lblMenu.setText("Analisis Sewa");
 
         lbltotalPemasukkan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lbltotalPemasukkan.setText("Total Pemasukkan:  Rp. 1.000.000");
@@ -150,8 +165,8 @@ public class AnalisisSewa extends javax.swing.JFrame {
                         .addComponent(lblMenu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(442, 442, 442))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(162, 162, 162)
+                        .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(107, 107, 107)
                         .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, 290, Short.MAX_VALUE)
                         .addGap(200, 200, 200))
                     .addGroup(layout.createSequentialGroup()
@@ -198,7 +213,7 @@ public class AnalisisSewa extends javax.swing.JFrame {
  
     
     private void kembaliButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_kembaliButtonActionPerformed
-        new DashboardPemilik().setVisible(true);
+        new DashboardPemilik(this.pemilik).setVisible(true);
         dispose();
     }//GEN-LAST:event_kembaliButtonActionPerformed
 

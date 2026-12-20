@@ -4,6 +4,7 @@
  */
 package id.ac.polinema.sitemankos.UI.pemilik;
 import id.ac.polinema.sitemankos.model.PembayaranKos;
+import id.ac.polinema.sitemankos.model.Pemilik;
 import id.ac.polinema.sitemankos.model.StatusPembayaran;
 import id.ac.polinema.sitemankos.model.VerifikasiPembayaranService;
 import java.time.LocalDate;
@@ -11,6 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -23,13 +25,29 @@ public class VerifBayar extends javax.swing.JFrame {
     private final VerifikasiPembayaranService pembayaranService = new VerifikasiPembayaranService();
     private List<PembayaranKos> dataDitampilkan = new ArrayList<>();
     private LocalDate tanggalFilter = null;
+    private Pemilik pemilik;
     
-    public VerifBayar() {
+    public VerifBayar(Pemilik pemilik) {
+        this.pemilik = pemilik;
         initComponents();
         siapkanTabel();
         muatDataTabel();
+        configureWindow();
     }
     
+    public VerifBayar() {
+        this(null);
+    }
+    
+    private void configureWindow() {
+        setTitle("SITEMAN-KOS | Verifikasi Pembayaran");
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+        if (pemilik != null) {
+            lblRole.setText("Pemilik: " + pemilik.getNama());
+        }
+        
+    }
     private void siapkanTabel() {
         DefaultTableModel model = new DefaultTableModel(
                 new Object[]{"Nama Penghuni", "Kamar", "Jenis", "Nominal", "Tanggal", "Status"}, 0
@@ -44,7 +62,10 @@ public class VerifBayar extends javax.swing.JFrame {
     
     private StatusPembayaran getStatusTerpilih() {
         Object selected = semuaStatusBox.getSelectedItem();
-        return StatusPembayaran.SEMUA;
+        if (selected == null) {
+            return StatusPembayaran.SEMUA;
+        }
+        return StatusPembayaran.fromLabel(selected.toString());
     }
     
     private void muatDataTabel() {
@@ -172,14 +193,11 @@ public class VerifBayar extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblRole)
-                                .addGap(184, 184, 184)
-                                .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(kembaliButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(326, 326, 326)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblRole, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(kembaliButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(126, 126, 126)
+                        .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
                         .addGap(305, 305, 305))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblMenu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -237,7 +255,7 @@ public class VerifBayar extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void kembaliButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_kembaliButtonActionPerformed
-        new DashboardPemilik().setVisible(true);
+        new DashboardPemilik(this.pemilik).setVisible(true);
         dispose();
     }//GEN-LAST:event_kembaliButtonActionPerformed
 
