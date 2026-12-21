@@ -52,7 +52,8 @@ public class BayarSewaRepository implements BayarSewaDAO {
                 + "SET status = ?, nominal = ?, tanggal = ? "
                 + "WHERE LOWER(kamar) = LOWER(?) "
                 + "AND jenis = ? "
-                + "AND status IN ('BELUM_BAYAR', 'DITOLAK')";
+                + "AND status IN ('BELUM_BAYAR', 'DITOLAK') "
+                + "AND tanggal <= CURRENT_DATE";
         try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, data.getStatus().name()); // "PENDING"
             ps.setLong(2, data.getNominal());
