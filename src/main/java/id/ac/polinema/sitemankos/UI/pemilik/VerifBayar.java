@@ -27,6 +27,7 @@ public class VerifBayar extends javax.swing.JFrame {
     private LocalDate tanggalFilter = null;
     private Pemilik pemilik;
     
+    // construktor overloading (polimorfisme)
     public VerifBayar() {
     this(null);
     }
@@ -61,6 +62,7 @@ public class VerifBayar extends javax.swing.JFrame {
     }
     
     private StatusPembayaran getStatusTerpilih() {
+    // ngambil teks yg dipilih di dropdown semuaStatusBox trs diubah ke enum
         Object selected = semuaStatusBox.getSelectedItem();
     if (selected == null) {
         return StatusPembayaran.SEMUA;
@@ -258,7 +260,7 @@ public class VerifBayar extends javax.swing.JFrame {
     }//GEN-LAST:event_kembaliButtonActionPerformed
 
     private void semuaStatusBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_semuaStatusBoxActionPerformed
-        muatDataTabel();
+        muatDataTabel(); // langsung manggil method ini tiap pemilik ganti pilihan status di dropdown
     }//GEN-LAST:event_semuaStatusBoxActionPerformed
 
     private void filterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_filterButtonActionPerformed
@@ -354,7 +356,7 @@ public class VerifBayar extends javax.swing.JFrame {
             return;
         }
 
-        pembayaranService.tolakPembayaran(bayar);
+        pembayaranService.tolakPembayaran(bayar, alasanTrimmed);
         muatDataTabel();
         JOptionPane.showMessageDialog(
                 this,

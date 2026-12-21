@@ -32,9 +32,9 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
     public RiwayatPembayaran(Penghuni penghuni) {
         this.penghuni = penghuni;
         this.penghuniIdLogin = (penghuni != null) ? penghuni.getId() : 1;
-        initComponents();
-        configureWindow();
-        loadTabel("Semua");
+        initComponents(); //membangun tampilan form GUI dr design
+        configureWindow(); // mengatur judul, posisi tengah layar, teks nama di lblRole, dan memasang listener di cmbJenis
+        loadTabel("Semua"); //angsung mengisi tabel dengan semua data saat form pertama kali dibuka.
     }
     
     private void configureWindow() {
@@ -59,7 +59,7 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
     model.setRowCount(0); // bersihkan isi tabel dulu
 
     listTampil = controller.getRiwayatFiltered(penghuniIdLogin, filter);
-
+    //buat masukkin tiap objek kedalam tabel
     for (id.ac.polinema.sitemankos.model.RiwayatPembayaran p : listTampil) {
         model.addRow(new Object[]{
             p.getIdTransaksi(),
@@ -207,7 +207,7 @@ public class RiwayatPembayaran extends javax.swing.JFrame {
     }//GEN-LAST:event_KembaliBtnActionPerformed
 
     private void StrukBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StrukBtnActionPerformed
-    int baris = tblRiwayat.getSelectedRow();
+    int baris = tblRiwayat.getSelectedRow(); //ek baris mana yang sedang diklik user. Kalau -1, artinya belum ada baris yang dipilih
     if (baris == -1) {
         JOptionPane.showMessageDialog(
             this,

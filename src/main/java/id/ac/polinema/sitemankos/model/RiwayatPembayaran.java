@@ -13,14 +13,14 @@ public class RiwayatPembayaran {
     private String tanggal;
     private double nominal;
     private String status;
-    
+    // enkapsulasi
     public RiwayatPembayaran(String idTransaksi, String tanggal, double nominal, String status) {
         this.idTransaksi = idTransaksi;
         this.tanggal = tanggal;
         this.nominal = nominal;
         this.status = status;
 }
-    
+    // getter
     public String getIdTransaksi() {
         return idTransaksi;
     }
