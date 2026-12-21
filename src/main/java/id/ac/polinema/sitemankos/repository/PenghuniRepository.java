@@ -3,7 +3,11 @@ package id.ac.polinema.sitemankos.repository;
 import id.ac.polinema.sitemankos.dao.PenghuniDAO;
 import id.ac.polinema.sitemankos.model.Penghuni;
 import id.ac.polinema.sitemankos.util.DatabaseConnection;
+<<<<<<< HEAD
 import static id.ac.polinema.sitemankos.util.PasswordHasher.hash;
+=======
+import id.ac.polinema.sitemankos.util.PasswordHasher;
+>>>>>>> 94ad251d1b7814426bbd4d20e5e3fa4847e31430
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -27,6 +31,7 @@ public class PenghuniRepository implements PenghuniDAO {
         }
         return instance;
     }
+    
 
     private Penghuni mapRowToPenghuni(ResultSet rs) throws SQLException {
         return new Penghuni(
@@ -87,7 +92,11 @@ public class PenghuniRepository implements PenghuniDAO {
             ps.setString(1, nama);
             ps.setString(2, noWa);
             ps.setString(3, email);
+<<<<<<< HEAD
             ps.setString(4, hash(pin));
+=======
+            ps.setString(4, PasswordHasher.hash(pin));
+>>>>>>> 94ad251d1b7814426bbd4d20e5e3fa4847e31430
             ps.setString(5, noKamar);
             ps.executeUpdate();
         } catch (SQLException e) {

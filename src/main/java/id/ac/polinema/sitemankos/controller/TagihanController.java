@@ -27,4 +27,8 @@ public class TagihanController {
     public boolean adaTagihanPending(String noKamar) throws SQLException {
         return repo.adaTagihanPending(noKamar);
     }
+    
+    public boolean adaTagihanAktif(String noKamar) throws java.sql.SQLException {
+        return repo.adaTagihanAktif(noKamar);
+}
 }

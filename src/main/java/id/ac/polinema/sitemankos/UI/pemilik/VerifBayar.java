@@ -27,6 +27,7 @@ public class VerifBayar extends javax.swing.JFrame {
     private LocalDate tanggalFilter = null;
     private Pemilik pemilik;
     
+    // construktor overloading (polimorfisme)
     public VerifBayar() {
     this(null);
     }
@@ -61,6 +62,7 @@ public class VerifBayar extends javax.swing.JFrame {
     }
     
     private StatusPembayaran getStatusTerpilih() {
+    // ngambil teks yg dipilih di dropdown semuaStatusBox trs diubah ke enum
         Object selected = semuaStatusBox.getSelectedItem();
     if (selected == null) {
         return StatusPembayaran.SEMUA;
@@ -195,8 +197,8 @@ public class VerifBayar extends javax.swing.JFrame {
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(153, 153, 153)
+                                .addComponent(lblRole, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(91, 91, 91)
                                 .addComponent(lblHeader, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
                                 .addGap(146, 146, 146)
                                 .addComponent(kembaliButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -258,7 +260,7 @@ public class VerifBayar extends javax.swing.JFrame {
     }//GEN-LAST:event_kembaliButtonActionPerformed
 
     private void semuaStatusBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_semuaStatusBoxActionPerformed
-        muatDataTabel();
+        muatDataTabel(); // langsung manggil method ini tiap pemilik ganti pilihan status di dropdown
     }//GEN-LAST:event_semuaStatusBoxActionPerformed
 
     private void filterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_filterButtonActionPerformed
@@ -293,19 +295,78 @@ public class VerifBayar extends javax.swing.JFrame {
     }//GEN-LAST:event_filterButtonActionPerformed
 
     private void btnTerimaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTerimaActionPerformed
-        PembayaranKos bayar = getPembayaranTerpilih();
+     PembayaranKos bayar = getPembayaranTerpilih();
         if (bayar != null) {
             pembayaranService.terimaPembayaran(bayar);
+
+            // Otomatis buat tagihan Sewa Bulanan untuk bulan depan (BELUM_BAYAR)
+            if ("Sewa Bulanan".equalsIgnoreCase(bayar.getJenis())) {
+                try {
+                    new id.ac.polinema.sitemankos.repository.TagihanRepository()
+                        .buatTagihanBulanDepan(
+                            bayar.getNamaPenghuni(),
+                            bayar.getKamar(),
+                            bayar.getNominal()
+                        );
+                } catch (java.sql.SQLException e) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Pembayaran diterima, tapi gagal membuat tagihan bulan depan:\n" + e.getMessage(),
+                            "Peringatan",
+                            JOptionPane.WARNING_MESSAGE
+                    );
+                }
+            }
+
             muatDataTabel();
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pembayaran dari " + bayar.getNamaPenghuni()
+                            + " (Kamar " + bayar.getKamar() + ") telah DITERIMA.\n"
+                            + "Tagihan bulan depan telah dibuat otomatis.",
+                    "Pembayaran Diterima",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
         }
     }//GEN-LAST:event_btnTerimaActionPerformed
 
     private void btnTolakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTolakActionPerformed
         PembayaranKos bayar = getPembayaranTerpilih();
-        if (bayar != null) {
-            pembayaranService.tolakPembayaran(bayar);
-            muatDataTabel();
+    if (bayar != null) {
+        String alasan = JOptionPane.showInputDialog(
+                this,
+                "Masukkan alasan penolakan untuk " + bayar.getNamaPenghuni() + ":",
+                "Alasan Penolakan",
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        // Jika klik Cancel atau tutup dialog
+        if (alasan == null) {
+            return;
         }
+
+        String alasanTrimmed = alasan.trim();
+        if (alasanTrimmed.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Alasan penolakan wajib diisi.",
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        pembayaranService.tolakPembayaran(bayar, alasanTrimmed);
+        muatDataTabel();
+        JOptionPane.showMessageDialog(
+                this,
+                "Pembayaran dari " + bayar.getNamaPenghuni()
+                        + " (Kamar " + bayar.getKamar() + ") telah DITOLAK.\n"
+                        + "Alasan: " + alasanTrimmed,
+                "Pembayaran Ditolak",
+                JOptionPane.WARNING_MESSAGE
+        );
+    }
     }//GEN-LAST:event_btnTolakActionPerformed
 
     /**

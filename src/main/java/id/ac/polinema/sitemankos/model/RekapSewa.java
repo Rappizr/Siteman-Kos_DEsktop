@@ -16,16 +16,22 @@ import java.util.List;
  */
 public class RekapSewa {
     private final DateTimeFormatter formatterTanggal = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-
+    // menyimpan format tanggal indonesia
     public List<RiwayatSewa> getDaftarSewa() {
-        return filterByTanggal(null);
+        return filterByTanggal(null); // untuk mengambil semua data tanggal
     }
 
     public List<RiwayatSewa> filterByTanggal(LocalDate tanggalFilter) {
         List<RiwayatSewa> hasil = new ArrayList<>();
         String sql = (tanggalFilter == null)
-                ? "SELECT nama_penghuni, nomor_kamar, nominal, tanggal FROM riwayat_sewa ORDER BY id"
-                : "SELECT nama_penghuni, nomor_kamar, nominal, tanggal FROM riwayat_sewa WHERE tanggal = ? ORDER BY id";
+                ? "SELECT nama_penghuni, kamar AS nomor_kamar, nominal, tanggal "
+                + "FROM pembayaran_kos "
+                + "WHERE UPPER(status) IN ('DITERIMA', 'LUNAS') "
+                + "ORDER BY tanggal DESC, id DESC"
+                : "SELECT nama_penghuni, kamar AS nomor_kamar, nominal, tanggal "
+                + "FROM pembayaran_kos "
+                + "WHERE UPPER(status) IN ('DITERIMA', 'LUNAS') AND tanggal = ? "
+                + "ORDER BY tanggal DESC, id DESC";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -51,7 +57,7 @@ public class RekapSewa {
 
     public long hitungTotalPemasukkan() {
         return hitungTotalPemasukkan(getDaftarSewa());
-    }
+    } // overloading 
 
     public long hitungTotalPemasukkan(List<RiwayatSewa> data) {
         long total = 0L;
@@ -66,7 +72,7 @@ public class RekapSewa {
 
     public String formatRupiah(long amount) {
         return "Rp. " + String.format("%,d", amount).replace(',', '.');
-    }
+    } // string format mengubah koma ribuan diganti jdi titik
 
     public String formatTanggal(LocalDate date) {
         return date == null ? "" : date.format(formatterTanggal);

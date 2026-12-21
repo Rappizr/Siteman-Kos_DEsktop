@@ -13,13 +13,13 @@ import java.util.List;
  * @author hp
  */
 public class RiwayatPembayaranController {
-    private final RiwayatPembayaranDAO dao = new RiwayatPembayaranRepository();
+    private final RiwayatPembayaranDAO dao = new RiwayatPembayaranRepository(); //abstraksi pake interface
 
     public List<RiwayatPembayaran> getRiwayatFiltered(int penghuniId, String filterJenis) {
-        List<RiwayatPembayaran> semua = dao.getRiwayatByPenghuni(penghuniId);
+        List<RiwayatPembayaran> semua = dao.getRiwayatByPenghuni(penghuniId); // mengambil semua data dr penghuni
         List<RiwayatPembayaran> hasil = new ArrayList<>();
 
-        for (RiwayatPembayaran p : semua) {
+        for (RiwayatPembayaran p : semua) { //cek satu per satu
             if (filterJenis.equals("Semua") || p.getJenis().startsWith(filterJenis)) {
                 hasil.add(p);
             }

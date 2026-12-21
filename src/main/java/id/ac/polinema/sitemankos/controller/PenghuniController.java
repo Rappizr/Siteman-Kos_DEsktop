@@ -3,20 +3,25 @@ package id.ac.polinema.sitemankos.controller;
 import id.ac.polinema.sitemankos.dao.PenghuniDAO;
 import id.ac.polinema.sitemankos.model.Penghuni;
 import id.ac.polinema.sitemankos.repository.PenghuniRepository;
+import id.ac.polinema.sitemankos.repository.TagihanRepository;
+import java.sql.SQLException;
 import java.util.List;
 
 public class PenghuniController {
     private final PenghuniDAO repository;
     private final KamarController kamarController;
+    private final TagihanRepository tagihanRepository;
 
     public PenghuniController() {
         this.repository = PenghuniRepository.getInstance();
         this.kamarController = new KamarController();
+        this.tagihanRepository = new TagihanRepository();
     }
 
     public PenghuniController(PenghuniDAO repository, KamarController kamarController) {
         this.repository = repository;
         this.kamarController = kamarController;
+        this.tagihanRepository = new TagihanRepository();
     }
 
     public List<Penghuni> ambilSemuaPenghuni() {
@@ -31,6 +36,13 @@ public class PenghuniController {
                 .orElse(null);
     }
 
+<<<<<<< HEAD
+=======
+    /**
+     * Tambah penghuni + assign ke kamar kosong + buat tagihan awal otomatis.
+     * Exception jika data tidak valid atau kamar tidak tersedia.
+     */
+>>>>>>> 94ad251d1b7814426bbd4d20e5e3fa4847e31430
     public void tambahPenghuni(String nama, String noWa, String email, String pin, String nomorKamar) {
         validasiInput(nama, noWa, email, pin, nomorKamar);
 
@@ -43,6 +55,13 @@ public class PenghuniController {
 
         // isi kamarnya
         kamarController.setPenghuniKeKamar(nomorKamar);
+
+        // Otomatis buat tagihan sewa bulan pertama (BELUM_BAYAR)
+        try {
+            tagihanRepository.buatTagihanAwal(nama, nomorKamar);
+        } catch (SQLException e) {
+            throw new RuntimeException("Penghuni tersimpan, tetapi gagal membuat tagihan awal: " + e.getMessage(), e);
+        }
     }
 
     public void hapusPenghuni(int id) {
