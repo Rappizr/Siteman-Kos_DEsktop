@@ -4,7 +4,7 @@ import id.ac.polinema.sitemankos.model.Kamar;
 import java.util.List;
 
 /**
- * Interface DAO - SOLID: Interface Segregation + Dependency Inversion
+ * solid = i = interface
  */
 public interface KamarDAO {
     List<Kamar> getSemuaKamar();
