@@ -16,9 +16,9 @@ import java.util.List;
  */
 public class RekapSewa {
     private final DateTimeFormatter formatterTanggal = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-
+    // menyimpan format tanggal indonesia
     public List<RiwayatSewa> getDaftarSewa() {
-        return filterByTanggal(null);
+        return filterByTanggal(null); // untuk mengambil semua data tanggal
     }
 
     public List<RiwayatSewa> filterByTanggal(LocalDate tanggalFilter) {
@@ -57,7 +57,7 @@ public class RekapSewa {
 
     public long hitungTotalPemasukkan() {
         return hitungTotalPemasukkan(getDaftarSewa());
-    }
+    } // overloading 
 
     public long hitungTotalPemasukkan(List<RiwayatSewa> data) {
         long total = 0L;
@@ -72,7 +72,7 @@ public class RekapSewa {
 
     public String formatRupiah(long amount) {
         return "Rp. " + String.format("%,d", amount).replace(',', '.');
-    }
+    } // string format mengubah koma ribuan diganti jdi titik
 
     public String formatTanggal(LocalDate date) {
         return date == null ? "" : date.format(formatterTanggal);

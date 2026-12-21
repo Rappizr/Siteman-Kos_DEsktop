@@ -10,6 +10,8 @@ import java.time.LocalDate;
  * @author hp
  */
 public class RiwayatSewa {
+    //enkapsulasi
+    //final= gabisa diubah
     private final String namaPenghuni;
     private final String nomorKamar;
     private final long nominal;
@@ -22,6 +24,7 @@ public class RiwayatSewa {
         this.tanggal = tanggal;
     }
 
+    //getter 
     public String getNamaPenghuni() {
         return namaPenghuni;
     }

@@ -22,8 +22,9 @@ import javax.swing.JFrame;
  * @author hp
  */
 public class AnalisisSewa extends javax.swing.JFrame {
-
+    
     private final RekapSewa rekapSewa = new RekapSewa();
+    //polimorfisme dan abstraksi lewat interface
     private final AnalisisSewaRepository analisisSewaRepo = new AnalisisSewaDAO();
     private DefaultTableModel tableModel;
     private LocalDate tanggalAktif = null;
@@ -33,6 +34,7 @@ public class AnalisisSewa extends javax.swing.JFrame {
         this(null);
     }
     
+    //constructor overloading
     public AnalisisSewa(Pemilik pemilik) {
         this.pemilik = pemilik;
         initComponents();
@@ -64,7 +66,7 @@ public class AnalisisSewa extends javax.swing.JFrame {
     
     private void loadRiwayatSewa() {
         List<RiwayatSewa> dataDitampilkan = rekapSewa.filterByTanggal(tanggalAktif);
-        tableModel.setRowCount(0);
+        tableModel.setRowCount(0); //Mengosongkan isi tabel sebelum diisi ulang agar tidak duplikat.
 
         for (RiwayatSewa item : dataDitampilkan) {
             tableModel.addRow(new Object[]{

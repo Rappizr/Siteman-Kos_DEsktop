@@ -18,18 +18,18 @@ import java.util.List;
  *
  * @author hp
  */
-public class AnalisisSewaDAO implements  AnalisisSewaRepository {
+public class AnalisisSewaDAO implements  AnalisisSewaRepository { //menerapkan interface
     @Override
     public List<RiwayatSewa> findAll() {
         return findByTanggal(null);
     }
 
     @Override
-public List<RiwayatSewa> findByTanggal(LocalDate tanggalFilter) {
+    public List<RiwayatSewa> findByTanggal(LocalDate tanggalFilter) {
     List<RiwayatSewa> hasil = new ArrayList<>();
     String sql = (tanggalFilter == null)
             ? "SELECT nama_penghuni, kamar AS nomor_kamar, nominal, tanggal " +
-              "FROM pembayaran_kos " +
+              "FROM pembayaran_kos " + //(? :) itu operator ternary /if else
               "WHERE UPPER(status) IN ('DITERIMA', 'LUNAS') " +
               "ORDER BY tanggal DESC, id DESC"
             : "SELECT nama_penghuni, kamar AS nomor_kamar, nominal, tanggal " +
@@ -52,6 +52,7 @@ public List<RiwayatSewa> findByTanggal(LocalDate tanggalFilter) {
                         rs.getString("nomor_kamar"),
                         rs.getLong("nominal"),
                         tgl != null ? tgl.toLocalDate() : null
+                        //Pengecekan aman supaya tidak kena NullPointerException kalau kolom tanggal di database kosong.
                 ));
             }
         }
@@ -62,7 +63,7 @@ public List<RiwayatSewa> findByTanggal(LocalDate tanggalFilter) {
     return hasil;
 }
 
-    @Override
+    @Override 
     public long hitungTotalPemasukkan(List<RiwayatSewa> data) {
         long total = 0L;
         if (data == null) {
