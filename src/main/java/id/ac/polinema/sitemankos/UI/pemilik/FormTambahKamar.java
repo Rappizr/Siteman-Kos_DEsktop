@@ -144,30 +144,34 @@ public class FormTambahKamar extends javax.swing.JFrame {
         String hargaText = hargaField.getText().trim();
         String statusPilihan = (String) statusCombo.getSelectedItem();
 
-        // Validasi 1: Nomor kamar wajib diisi
         if (nomor.isEmpty()) {
-            resultLabel.setText("Nomor kamar wajib diisi.");
-            JOptionPane.showMessageDialog(this, "Nomor kamar tidak boleh kosong.",
-                    "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+            resultLabel.setText("Nomor kamar is required.");
+            JOptionPane.showMessageDialog(this, "Nomor kamar is required.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // Validasi 2: Harga harus angka
+        if (hargaText.isEmpty()) {
+            resultLabel.setText("Harga/Bulan is required.");
+            JOptionPane.showMessageDialog(this, "Harga/Bulan is required.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         double harga;
         try {
             harga = Double.parseDouble(hargaText);
         } catch (NumberFormatException e) {
-            resultLabel.setText("Harga harus berupa angka.");
-            JOptionPane.showMessageDialog(this, "Harga per bulan harus berupa angka (tanpa titik/koma).",
-                    "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+            resultLabel.setText("Harga must be a number.");
+            JOptionPane.showMessageDialog(this, "Harga/Bulan must be a number (without dots/commas).",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // Validasi 3: Rentang nilai harga > 0
         if (harga <= 0) {
-            resultLabel.setText("Harga harus lebih dari 0.");
-            JOptionPane.showMessageDialog(this, "Harga per bulan harus lebih dari 0.",
-                    "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+            resultLabel.setText("Harga must be greater than 0.");
+            JOptionPane.showMessageDialog(this, "Harga/Bulan must be greater than 0.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
             return;
         }
 

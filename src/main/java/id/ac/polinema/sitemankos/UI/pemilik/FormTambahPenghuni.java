@@ -6,6 +6,11 @@ import id.ac.polinema.sitemankos.model.Kamar;
 import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.text.AbstractDocument;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.DocumentFilter;
+
 
 /**
  * JFrame untuk menambah penghuni baru (menggunakan JFrame sesuai permintaan dan Jobsheet 13 & 14).
@@ -39,11 +44,30 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         namaField.setToolTipText("Nama lengkap penghuni");
         noWaField.setToolTipText("Nomor WhatsApp aktif");
         emailField.setToolTipText("Alamat email aktif");
-        pinField.setEchoChar('*');
-        pinField.setToolTipText("PIN minimal 4 karakter");
+//        pinField.setEchoChar('·');
+        pinField.setToolTipText("PIN harus tepat 6 digit angka");
         saveButton.setMnemonic('S');
         saveButton.setToolTipText("Simpan penghuni dan tempati kamar terpilih");
         resultLabel.setText(" ");
+        ((AbstractDocument) pinField.getDocument()).setDocumentFilter(new DocumentFilter() {
+            @Override
+            public void insertString(FilterBypass fb, int offset, String string, AttributeSet attr)
+                    throws BadLocationException {
+                if (string == null) return;
+                if (string.matches("\\d+") && (fb.getDocument().getLength() + string.length()) <= 6) {
+                    super.insertString(fb, offset, string, attr);
+                }
+            }
+
+            @Override
+            public void replace(FilterBypass fb, int offset, int length, String text, AttributeSet attrs)
+                    throws BadLocationException {
+                if (text == null) return;
+                if (text.matches("\\d*") && (fb.getDocument().getLength() - length + text.length()) <= 6) {
+                    super.replace(fb, offset, length, text, attrs);
+                }
+            }
+        });
     }
 
     private void isiDropdownKamarKosong() {
@@ -107,10 +131,10 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         emailField.setColumns(20);
         formPanel.add(emailField);
 
-        lblPin.setText("PIN (min 4 digit):");
+        lblPin.setText("PIN (6 digit):");
         formPanel.add(lblPin);
 
-        pinField.setColumns(10);
+        pinField.setColumns(6);
         formPanel.add(pinField);
 
         lblKamar.setText("Kamar Kosong:");
@@ -174,6 +198,7 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    
     private void saveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveButtonActionPerformed
         String nama = namaField.getText().trim();
         String noWa = noWaField.getText().trim();
@@ -182,27 +207,57 @@ public class FormTambahPenghuni extends javax.swing.JFrame {
         Kamar selected = (Kamar) kamarCombo.getSelectedItem();
 
         if (nama.isEmpty()) {
-            resultLabel.setText("Nama penghuni wajib diisi.");
-            JOptionPane.showMessageDialog(this, "Nama penghuni tidak boleh kosong.",
-                    "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+            resultLabel.setText("Nama is required.");
+            JOptionPane.showMessageDialog(this, "Nama is required.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        if (pin.length() < 4) {
-            resultLabel.setText("PIN minimal 4 karakter.");
-            JOptionPane.showMessageDialog(this, "PIN minimal 4 karakter.",
-                    "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+        if (noWa.isEmpty()) {
+            resultLabel.setText("No. WhatsApp is required.");
+            JOptionPane.showMessageDialog(this, "No. WhatsApp is required.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (!noWa.matches("\\d{8,15}")) {
+            resultLabel.setText("No. WhatsApp must be 8-15 digits.");
+            JOptionPane.showMessageDialog(this, "No. WhatsApp must be numeric (8-15 digits).",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (email.isEmpty()) {
+            resultLabel.setText("Email is required.");
+            JOptionPane.showMessageDialog(this, "Email is required.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (!email.contains("@") || !email.contains(".")) {
+            resultLabel.setText("Email is invalid.");
+            JOptionPane.showMessageDialog(this, "Email format is invalid.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (pin.isEmpty()) {
+            resultLabel.setText("PIN is required.");
+            JOptionPane.showMessageDialog(this, "PIN is required.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (!pin.matches("\\d{6}")) {
+            resultLabel.setText("PIN must be 6 digits.");
+            JOptionPane.showMessageDialog(this, "PIN must be exactly 6 digits (numbers only).",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (selected == null) {
-            resultLabel.setText("Tidak ada kamar kosong tersedia.");
-            JOptionPane.showMessageDialog(this, "Tidak ada kamar kosong tersedia. Tambah kamar terlebih dahulu.",
-                    "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+            resultLabel.setText("Room is required.");
+            JOptionPane.showMessageDialog(this, "No empty room available. Please add a room first.",
+                    "Invalid input", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (!setujuCheck.isSelected()) {
-            resultLabel.setText("Centang verifikasi data terlebih dahulu.");
-            JOptionPane.showMessageDialog(this, "Harap centang konfirmasi data identitas penghuni.",
-                    "Konfirmasi Diperlukan", JOptionPane.WARNING_MESSAGE);
+            resultLabel.setText("Please confirm data.");
+            JOptionPane.showMessageDialog(this, "Please check the confirmation box first.",
+                    "Confirmation Required", JOptionPane.WARNING_MESSAGE);
             return;
         }
 

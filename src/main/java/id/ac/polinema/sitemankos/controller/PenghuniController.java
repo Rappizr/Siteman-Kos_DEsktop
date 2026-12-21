@@ -5,9 +5,6 @@ import id.ac.polinema.sitemankos.model.Penghuni;
 import id.ac.polinema.sitemankos.repository.PenghuniRepository;
 import java.util.List;
 
-/**
- * Controller Penghuni - SRP + Exception handling
- */
 public class PenghuniController {
     private final PenghuniDAO repository;
     private final KamarController kamarController;
@@ -34,21 +31,17 @@ public class PenghuniController {
                 .orElse(null);
     }
 
-    /**
-     * Tambah penghuni + assign ke kamar kosong.
-     * Exception jika data tidak valid atau kamar tidak tersedia.
-     */
     public void tambahPenghuni(String nama, String noWa, String email, String pin, String nomorKamar) {
         validasiInput(nama, noWa, email, pin, nomorKamar);
 
-        // Simpan penghuni (overloading method di repository)
+        // overloading
         if (repository instanceof PenghuniRepository) {
             ((PenghuniRepository) repository).tambah(nama, noWa, email, pin, nomorKamar);
         } else {
             repository.tambah(new Penghuni(0, nama, noWa, email, pin, nomorKamar));
         }
 
-        // Assign ke kamar (set status kamar menjadi TERISI)
+        // isi kamarnya
         kamarController.setPenghuniKeKamar(nomorKamar);
     }
 
@@ -57,26 +50,35 @@ public class PenghuniController {
         if (p == null) {
             throw new IllegalArgumentException("Penghuni tidak ditemukan");
         }
-        // Kosongkan kamarnya
+        // hapus kamarnya
         kamarController.kosongkanKamar(p.getNoKamar());
         repository.hapus(id);
     }
 
     private void validasiInput(String nama, String noWa, String email, String pin, String nomorKamar) {
         if (nama == null || nama.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nama penghuni tidak boleh kosong");
+            throw new IllegalArgumentException("Nama is required.");
         }
         if (noWa == null || noWa.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nomor WA tidak boleh kosong");
+            throw new IllegalArgumentException("No. WhatsApp is required.");
         }
-        if (email == null || email.trim().isEmpty() || !email.contains("@")) {
-            throw new IllegalArgumentException("Email tidak valid");
+        if (!noWa.trim().matches("\\d{8,15}")) {
+            throw new IllegalArgumentException("No. WhatsApp must be 8-15 digits.");
         }
-        if (pin == null || pin.trim().length() < 4) {
-            throw new IllegalArgumentException("PIN minimal 4 karakter");
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("Email is required.");
+        }
+        if (!email.contains("@") || !email.contains(".")) {
+            throw new IllegalArgumentException("Email is invalid.");
+        }
+        if (pin == null || pin.trim().isEmpty()) {
+            throw new IllegalArgumentException("PIN is required.");
+        }
+        if (!pin.trim().matches("\\d{6}")) {
+            throw new IllegalArgumentException("PIN must be exactly 6 digits.");
         }
         if (nomorKamar == null || nomorKamar.trim().isEmpty()) {
-            throw new IllegalArgumentException("Pilih kamar kosong terlebih dahulu");
+            throw new IllegalArgumentException("Room selection is required.");
         }
     }
 }

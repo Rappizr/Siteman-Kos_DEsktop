@@ -6,9 +6,6 @@ import id.ac.polinema.sitemankos.model.StatusKamar;
 import id.ac.polinema.sitemankos.repository.KamarRepository;
 import java.util.List;
 
-/**
- * Controller - mengelola logika bisnis dan validasi untuk entitas Kamar.
- */
 public class KamarController {
     private final KamarDAO repository;
 
