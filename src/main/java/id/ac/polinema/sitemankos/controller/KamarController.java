@@ -6,6 +6,8 @@ import id.ac.polinema.sitemankos.model.StatusKamar;
 import id.ac.polinema.sitemankos.repository.KamarRepository;
 import java.util.List;
 
+// solid = d = dependency
+
 public class KamarController {
     private final KamarDAO repository;
 

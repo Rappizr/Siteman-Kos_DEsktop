@@ -7,6 +7,8 @@ import id.ac.polinema.sitemankos.repository.TagihanRepository;
 import java.sql.SQLException;
 import java.util.List;
 
+// solid = d = dependency
+
 public class PenghuniController {
     private final PenghuniDAO repository;
     private final KamarController kamarController;

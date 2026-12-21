@@ -9,6 +9,8 @@ import javax.swing.JOptionPane;
 /**
  *
  * @author mukha
+ * solid = L = liskov
+ * 
  */
 public class Penghuni extends User {
     private String noKamar;

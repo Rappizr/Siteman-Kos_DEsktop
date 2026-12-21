@@ -4,7 +4,7 @@ import id.ac.polinema.sitemankos.model.Penghuni;
 import java.util.List;
 
 /**
- * Interface DAO for Penghuni - SOLID ISP & DIP
+ * solid = i = interface
  */
 public interface PenghuniDAO {
     List<Penghuni> ambilSemua();
