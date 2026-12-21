@@ -72,7 +72,6 @@ public class AuthDAO implements AuthRepository {
         return null;
     }
 
-    // Overloading 2: Login tanpa menyebutkan role
     @Override
     public User login(String identifier, String pin) {
         User u = login(identifier, pin, "Pemilik");

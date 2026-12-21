@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package id.ac.polinema.sitemankos.controller;
 
 import id.ac.polinema.sitemankos.dao.AuthDAO;
@@ -9,12 +5,20 @@ import id.ac.polinema.sitemankos.model.User;
 import id.ac.polinema.sitemankos.repository.AuthRepository;
 
 /**
- *
- * @author mukha
+ * AuthController dengan Dependency Inversion (Constructor Injection)
  */
 public class AuthController {
-    private final AuthRepository authRepository = new AuthDAO();
-    
+    private final AuthRepository authRepository;
+
+    public AuthController() {
+        this.authRepository = new AuthDAO();
+    }
+
+    // Constructor injection: DIP 
+    public AuthController(AuthRepository authRepository) {
+        this.authRepository = authRepository;
+    }
+
     public User login(String peran, String noKamar, String pin) throws IllegalArgumentException {
         if ("Penghuni".equalsIgnoreCase(peran) && (noKamar == null || noKamar.trim().isEmpty())) {
             throw new IllegalArgumentException("Nomor Kamar wajib diisi!");

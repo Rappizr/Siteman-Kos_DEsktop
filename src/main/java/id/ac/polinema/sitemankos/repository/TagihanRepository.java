@@ -141,26 +141,6 @@ public class TagihanRepository {
         }
     }
 
-<<<<<<< Updated upstream
-=======
-public boolean adaTagihanAktif(String noKamar) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM pembayaran_kos "
-                   + "WHERE LOWER(kamar) = LOWER(?) "
-                   + "AND jenis = 'Sewa Bulanan' "
-                   + "AND UPPER(status) IN ('BELUM_BAYAR', 'DITOLAK')";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, noKamar.trim());
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt(1) > 0;
-                }
-            }
-        }
-        return false;
-    }
-    
->>>>>>> Stashed changes
     public boolean adaTagihanPending(String noKamar) throws SQLException {
         String sql = "SELECT COUNT(*) FROM pembayaran_kos "
                 + "WHERE LOWER(kamar) = LOWER(?) AND jenis = 'Sewa Bulanan' AND status = 'PENDING'";
@@ -179,7 +159,7 @@ public boolean adaTagihanAktif(String noKamar) throws SQLException {
         String sql = "SELECT COUNT(*) FROM pembayaran_kos "
                 + "WHERE LOWER(kamar) = LOWER(?) "
                 + "AND jenis = 'Sewa Bulanan' "
-                + "AND status IN ('BELUM_BAYAR', 'DITOLAK')";
+                + "AND UPPER(status) IN ('BELUM_BAYAR', 'DITOLAK')";
         try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, noKamar.trim());
             try (ResultSet rs = ps.executeQuery()) {

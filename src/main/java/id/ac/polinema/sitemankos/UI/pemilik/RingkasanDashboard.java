@@ -5,10 +5,7 @@
 package id.ac.polinema.sitemankos.UI.pemilik;
 
 import id.ac.polinema.sitemankos.model.Pemilik;
-import id.ac.polinema.sitemankos.util.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import id.ac.polinema.sitemankos.controller.DashboardController;
 import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -25,6 +22,7 @@ public class RingkasanDashboard extends javax.swing.JFrame {
      */
     
     private Pemilik pemilik;
+    private final DashboardController controller = new DashboardController();
     
     public RingkasanDashboard() {
         initComponents();
@@ -33,6 +31,7 @@ public class RingkasanDashboard extends javax.swing.JFrame {
         btnBack.setFocusPainted(false);
         btnBack.addActionListener(evt -> kembaliKeDashboard());
         muatDataRingkasan();
+        
     }
 
     public RingkasanDashboard(Pemilik pemilik){
@@ -181,40 +180,22 @@ public class RingkasanDashboard extends javax.swing.JFrame {
         this.dispose();
     }
 
-    private void muatDataRingkasan() {
-        String sqlPendapatan = "SELECT COALESCE(SUM(nominal), 0) AS total FROM pembayaran_kos WHERE status = 'DITERIMA'";
-        String sqlKamar      = "SELECT COUNT(*) AS total FROM kamar";
-        String sqlPenghuni   = "SELECT COUNT(*) AS total FROM penghuni";
+private void muatDataRingkasan() {
+    try {
+        Object[] data = controller.ambilRingkasan();
+        long totalPendapatan = (Long) data[0];
+        int totalKamar = (Integer) data[1];
+        int totalPenghuni = (Integer) data[2];
 
-        try (Connection conn = DatabaseConnection.getConnection()) {
-            long totalPendapatan = 0;
-            int totalKamar = 0;
-            int totalPenghuni = 0;
+        NumberFormat nf = NumberFormat.getInstance(Locale.US);
+        lblTotalPendapatan.setText("Total Pendapatan: " + nf.format(totalPendapatan));
+        lblTotalKamar.setText("Total Kamar: " + totalKamar);
+        lblTotalPenghuni.setText("Total Penghuni: " + totalPenghuni);
 
-            try (PreparedStatement ps = conn.prepareStatement(sqlPendapatan);
-                 ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) totalPendapatan = rs.getLong("total");
-            }
-
-            try (PreparedStatement ps = conn.prepareStatement(sqlKamar);
-                 ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) totalKamar = rs.getInt("total");
-            }
-
-            try (PreparedStatement ps = conn.prepareStatement(sqlPenghuni);
-                 ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) totalPenghuni = rs.getInt("total");
-            }
-
-            NumberFormat nf = NumberFormat.getInstance(Locale.US);
-            lblTotalPendapatan.setText("Total Pendapatan: " + nf.format(totalPendapatan));
-            lblTotalKamar.setText("Total Kamar: " + totalKamar);
-            lblTotalPenghuni.setText("Total Penghuni: " + totalPenghuni);
-
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this,
-                "Gagal memuat ringkasan dashboard:\n" + e.getMessage(),
-                "Error Database", JOptionPane.ERROR_MESSAGE);
-        }
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this,
+            "Gagal memuat ringkasan dashboard:\n" + e.getMessage(),
+            "Error Database", JOptionPane.ERROR_MESSAGE);
     }
+}
 }
