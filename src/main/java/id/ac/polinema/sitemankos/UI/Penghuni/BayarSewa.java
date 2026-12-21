@@ -43,7 +43,7 @@ public class BayarSewa extends javax.swing.JFrame {
 
             boolean punyaTagihan = false;
             try {
-                punyaTagihan = new id.ac.polinema.sitemankos.repository.TagihanRepository()
+                punyaTagihan = new id.ac.polinema.sitemankos.controller.TagihanController()
                         .adaTagihanAktif(penghuni.getNoKamar());
             } catch (java.sql.SQLException e) {
                 System.err.println("Gagal cek tagihan aktif: " + e.getMessage());
